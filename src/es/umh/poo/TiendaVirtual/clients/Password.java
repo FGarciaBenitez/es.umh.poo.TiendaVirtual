@@ -1,5 +1,4 @@
 package es.umh.poo.TiendaVirtual.clients;
-import es.umh.poo.TiendaVirtual.interfaces.IEncryptable;
 import java.security.MessageDigest;
 
 /**
@@ -8,45 +7,9 @@ import java.security.MessageDigest;
  * @version 1.0
  * @since 1.0
  */
-public class Password implements IEncryptable{
-	
+public class Password{
 	/* ATRIBUTOS */
 	private String cryptedPwd;
-	
-	/* OTROS METODOS */
-	/**
-	 * Método de implementación de encriptado con el algoritmo SHA-1.
-	 * 
-	 * @param data Dato a encriptar con el algoritmo SHA-1.
-	 * 
-	 * @return Devuelve el dato encriptado.
-	 */
-	public String encryptData(String data) {
-		try {
-			// Obtengo instancia del tipo de algoritmo
-			MessageDigest msg = MessageDigest.getInstance("SHA-1");
-			
-			// Paso el dato a bytes
-			byte[] msgInBytes = data.getBytes();
-			
-			// Digiero el dato en el algoritmo
-			byte[] hashedBytes = msg.digest(msgInBytes);
-			
-			// Genero un StringBuilder para almacenar los bytes encriptados
-			StringBuilder sb = new StringBuilder();
-			for(byte b : hashedBytes) {
-				sb.append(String.format("%02x", b));
-			}
-			
-			// Paso el StringBuilder(Mutable) a String(Inmutable)
-			String crypted = sb.toString();
-			
-			return crypted;
-		} catch(Exception e) {
-			//TODO Mejorar sistemas de exceptions
-			return null;
-		}
-	}
 	
 	/* SETTERS */
 	/**
@@ -79,5 +42,40 @@ public class Password implements IEncryptable{
 	 */
 	public Password(String pwdIN) {
 		setPwd(pwdIN);
+	}
+	
+	/* OTHERS */
+	/**
+	 * Método de implementación de encriptado con el algoritmo SHA-1.
+	 * 
+	 * @param data Dato a encriptar con el algoritmo SHA-1.
+	 * 
+	 * @return Devuelve el dato encriptado.
+	 */
+	public String encryptData(String data) {
+		try {
+			// Obtengo instancia del tipo de algoritmo
+			MessageDigest msg = MessageDigest.getInstance("SHA-1");
+			
+			// Paso el dato a bytes
+			byte[] msgInBytes = data.getBytes();
+			
+			// Digiero el dato en el algoritmo
+			byte[] hashedBytes = msg.digest(msgInBytes);
+			
+			// Genero un StringBuilder para almacenar los bytes encriptados
+			StringBuilder sb = new StringBuilder();
+			for(byte b : hashedBytes) {
+				sb.append(String.format("%02x", b));
+			}
+			
+			// Paso el StringBuilder(Mutable) a String(Inmutable)
+			String crypted = sb.toString();
+			
+			return crypted;
+		} catch(Exception e) {
+			//TODO Mejorar sistemas de exceptions
+			return null;
+		}
 	}
 }

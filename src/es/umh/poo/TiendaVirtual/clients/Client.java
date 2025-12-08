@@ -2,9 +2,6 @@ package es.umh.poo.TiendaVirtual.clients;
 
 /**
  * Clase Client dedicada a los clientes generales de la Tienda.
- * 
- * @version 1.0
- * @since 1.0
  */
 public class Client {
 	/* ATRIBUTOS */
@@ -106,6 +103,5 @@ public class Client {
 		setSurname(surnameIN);
 		setAddress(addressIN);
 	}
-
 	
 }
