@@ -57,7 +57,7 @@ public class CreditCard extends PayMethod {
 	 * 
 	 * @return Devuelve el código CVC.
 	 */
-	private String getCvcCode() {
+	public String getCvcCode() {
 		return encryptData(cvcCode);
 	}
 	
@@ -66,7 +66,7 @@ public class CreditCard extends PayMethod {
 	 * 
 	 * @return Devuelve la fecha de expiración.
 	 */
-	private String getExpireDate() {
+	public String getExpireDate() {
 		return encryptData(expireDate);
 	}
 	
@@ -75,7 +75,7 @@ public class CreditCard extends PayMethod {
 	 * 
 	 * @return Devuelve el número de la tarjeta.
 	 */
-	private String getNumberCard() {
+	public String getNumberCard() {
 		return encryptData(numberCard);
 	}
 	
@@ -84,7 +84,7 @@ public class CreditCard extends PayMethod {
 	 * 
 	 * @return Devuelve el titular de la tarjeta.
 	 */
-	private String getHolder() {
+	public String getHolder() {
 		return encryptData(holder);
 	}
 	

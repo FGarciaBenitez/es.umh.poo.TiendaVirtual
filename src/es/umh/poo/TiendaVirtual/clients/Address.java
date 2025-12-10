@@ -2,9 +2,6 @@ package es.umh.poo.TiendaVirtual.clients;
 
 /**
  * Clase Address dedicada al manejo de información de dirección.
- * 
- * @version 1.0
- * @since 1.0
  */
 public class Address {
 	

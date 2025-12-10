@@ -3,9 +3,6 @@ import java.security.MessageDigest;
 
 /**
  * Clase Password dedicada al manejo de contraseñas.
- * 
- * @version 1.0
- * @since 1.0
  */
 public class Password{
 	/* ATRIBUTOS */

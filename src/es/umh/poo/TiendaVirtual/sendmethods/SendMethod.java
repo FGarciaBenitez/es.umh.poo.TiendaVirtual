@@ -1,4 +1,4 @@
-package es.umh.poo.TiendaVirtual.clients;
+package es.umh.poo.TiendaVirtual.sendmethods;
 
 /**
  * Clase dedicada para los métodos de envío.

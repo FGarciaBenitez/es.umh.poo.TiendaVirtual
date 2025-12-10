@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
 import es.umh.poo.TiendaVirtual.products.Product;
+import es.umh.poo.TiendaVirtual.sendmethods.SendMethod;
 
 /**
  * Clase para las compras realizadas.
