@@ -100,7 +100,7 @@ public class BookStuff extends Product{
 	 * @param editorialIN Editorial del libro.
 	 */
 	public BookStuff(String descriptIN, int amountIN, double priceNoTaxIN, String isbnCodeIN, String titleIN, String autorIN, String editorialIN) {
-		cargarProducto(descriptIN, amountIN, priceNoTaxIN, TAX_PART);
+		instanceProduct(descriptIN, amountIN, priceNoTaxIN, TAX_PART);
 		setIsbnCode(isbnCodeIN);
 		setTitle(titleIN);
 		setAutor(autorIN);

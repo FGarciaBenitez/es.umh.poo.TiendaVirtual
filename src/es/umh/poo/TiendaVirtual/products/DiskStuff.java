@@ -58,7 +58,7 @@ public class DiskStuff extends Product{
 	 * @param categoryIN Categoría del disco.
 	 */
 	public DiskStuff(String descriptIN, int amountIN, double priceNoTaxIN, String autorNameIN, MusicCategory categoryIN) {
-		cargarProducto(descriptIN, amountIN, priceNoTaxIN);
+		instanceProduct(descriptIN, amountIN, priceNoTaxIN);
 		setAutorName(autorNameIN);
 		setCategory(categoryIN);
 	}

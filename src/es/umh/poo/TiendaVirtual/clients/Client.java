@@ -1,14 +1,18 @@
 package es.umh.poo.TiendaVirtual.clients;
 
+import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
+import es.umh.poo.TiendaVirtual.verifications.EmailVerification;
+
 /**
  * Clase Client dedicada a los clientes generales de la Tienda.
  */
 public class Client {
+	
 	/* ATRIBUTOS */
 	protected String email;
 	protected String name;
 	protected String surname;
-	protected Address address;
+	protected String address;
 	
 	/* SETTERS */
 	/**
@@ -16,9 +20,10 @@ public class Client {
 	 * 
 	 * @param address Dirección como objeto tipo Address.
 	 */
-	protected void setAddress(Address address) {
-		//TODO Verificar ingreso correcto de la dirección
-		this.address = address;
+	public void setAddress(String addressIN) {
+		if(addressIN.length() == 0)
+			throw new IllegalAddressException();
+		this.address = addressIN;
 	}
 	
 	/**
@@ -26,9 +31,10 @@ public class Client {
 	 * 
 	 * @param surname Apellido del cliente.
 	 */
-	protected void setSurname(String surname) {
-		//TODO Máximos y mínimos apellidos
-		this.surname = surname;
+	public void setSurname(String surnameIN) {
+		if(surnameIN.length() == 0)
+			throw new IllegalSurnameException();
+		this.surname = surnameIN;
 	}
 	
 	/**
@@ -36,9 +42,10 @@ public class Client {
 	 * 
 	 * @param name Nombre del cliente.
 	 */
-	protected void setName(String name) {
-		//TODO Máximos y mínimos nombre
-		this.name = name;
+	public void setName(String nameIN) {
+		if(nameIN.length() == 0)
+			throw new IllegalNameException();
+		this.name = nameIN;
 	}
 	
 	/**
@@ -46,9 +53,9 @@ public class Client {
 	 * 
 	 * @param email Email del cliente.
 	 */
-	protected void setEmail(String email) {
-		//TODO (POSIBLE) Verificacion de mail correcto
-		this.email = email;
+	public void setEmail(String emailIN){
+		EmailVerification.isEmail(emailIN);
+		this.email = emailIN;
 	}
 
 	/* GETTERS */
@@ -57,7 +64,7 @@ public class Client {
 	 * 
 	 * @return Devuelve el objeto Address del cliente.
 	 */
-	protected Address getAddress() {
+	public String getAddress() {
 		return address;
 	}
 
@@ -66,7 +73,7 @@ public class Client {
 	 * 
 	 * @return Devuelve el apellido del cliente.
 	 */
-	protected String getSurname() {
+	public String getSurname() {
 		return surname;
 	}
 
@@ -75,7 +82,7 @@ public class Client {
 	 * 
 	 * @return Devuelve el nombre del cliente.
 	 */
-	protected String getName() {
+	public String getName() {
 		return name;
 	}
 
@@ -84,24 +91,26 @@ public class Client {
 	 * 
 	 * @return Devuelve el email del cliente.
 	 */
-	protected String getEmail() {
+	public String getEmail() {
 		return email;
 	}
 	
-	/* BUILDERS */
+	/* OTHERS */
 	/**
-	 * Constructor de la clase Client.
+	 * Método para setear todos los atributos de la clase Client en sus herederos.
 	 * 
 	 * @param emailIN Email del cliente.
 	 * @param nameIN Nombre del cliente.
 	 * @param surnameIN Apellido del cliente.
 	 * @param addressIN Dirección del cliente. 
 	 */
-	protected Client(String emailIN, String nameIN, String surnameIN, Address addressIN) {
+	protected void instanceClient(String emailIN, 
+			 					  String nameIN, 
+								  String surnameIN, 
+								  String addressIN){
 		setEmail(emailIN);
 		setName(surnameIN);
 		setSurname(surnameIN);
 		setAddress(addressIN);
 	}
-	
 }

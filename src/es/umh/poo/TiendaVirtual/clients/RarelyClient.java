@@ -1,5 +1,6 @@
 package es.umh.poo.TiendaVirtual.clients;
 
+import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.*;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
 
 /**
@@ -27,6 +28,7 @@ public class RarelyClient extends Client{
 	 * @return Devuelve la forma de pago.
 	 */
 	public PayMethod getPayMethod() {
+		// TODO Exceptions del PayMethod
 		return payMethod;
 	}
 	
@@ -39,8 +41,15 @@ public class RarelyClient extends Client{
 	 * @param addressIN Dirección del cliente.
 	 * @param payMethodIN Forma de pago del cliente.
 	 */
-	public RarelyClient(String emailIN, String nameIN, String surnameIN, Address addressIN, PayMethod payMethodIN) {
-		super(emailIN, nameIN, surnameIN, addressIN);
+	public RarelyClient(String emailIN, 
+						String nameIN, 
+						String surnameIN, 
+						String addressIN,
+						PayMethod payMethodIN) throws IllegalDateException, 
+													  IllegalAgeException, 
+													  IllegalExpireException, 
+													  IllegalSignException{
+		instanceClient(emailIN, nameIN, surnameIN, addressIN);
 		setPayMethod(payMethodIN);
 	}
 	

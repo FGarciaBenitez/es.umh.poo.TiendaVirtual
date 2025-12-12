@@ -14,7 +14,7 @@ public class Purchase {
 	/* ATRIBUTOS */
 	private String purchaseID;
 	private PayMethod payMethod;
-	private Address address;
+	private String address;
 	private SendMethod sendMethod;
 	private double finalCost;
 	private Client client;
@@ -63,7 +63,7 @@ public class Purchase {
 	 * 
 	 * @param addressIN Dirección de envío de la compra.
 	 */
-	public void setAddress(Address addressIN) {
+	public void setAddress(String addressIN) {
 		this.address = addressIN;
 	}
 
@@ -127,7 +127,7 @@ public class Purchase {
 	 * 
 	 * @return Devuelve la dirección de envío de la compra.
 	 */
-	public Address getAddress() {
+	public String getAddress() {
 		return address;
 	}
 

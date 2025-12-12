@@ -2,7 +2,9 @@ package es.umh.poo.TiendaVirtual.clients;
 
 import java.util.ArrayList;
 
+import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.*;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
+import es.umh.poo.TiendaVirtual.verifications.DateVerification;
 
 /**
  * Clase para los clientes frecuentes.
@@ -14,7 +16,7 @@ public class OftenClient extends Client{
 	private String birthDay;
 	private ArrayList<Purchase> purchaseList;
 	private ArrayList<PayMethod> payMList;
-	private ArrayList<Address> addrList;
+	private ArrayList<String> addrList;
 	
 	/* SETTERS */
 	/**
@@ -22,7 +24,7 @@ public class OftenClient extends Client{
 	 * 
 	 * @param addrListIN Lista de direcciones.
 	 */
-	public void setAddrList(ArrayList<Address> addrListIN) {
+	public void setAddrList(ArrayList<String> addrListIN) {
 		this.addrList = addrListIN;
 	}
 
@@ -50,7 +52,7 @@ public class OftenClient extends Client{
 	 * @param birthDayIN Fecha de nacimiento del cliente.
 	 */
 	public void setBirthDay(String birthDayIN) {
-		//TODO Verificación de fecha
+		DateVerification.validateBirth(birthDayIN);
 		this.birthDay = birthDayIN;
 	}
 
@@ -69,7 +71,7 @@ public class OftenClient extends Client{
 	 * 
 	 * @return Devuelve la lista de direcciones guardadas del cliente.
 	 */
-	public ArrayList<Address> getAddrList() {
+	public ArrayList<String> getAddrList() {
 		return addrList;
 	}
 
@@ -120,10 +122,47 @@ public class OftenClient extends Client{
 	 * @param passwordIN Contraseña del cliente.
 	 * @param birthDayIN Fecha de nacimiento del cliente.
 	 */
-	public OftenClient(String emailIN, String nameIN, String surnameIN, Address addressIN, Password passwordIN, String birthDayIN) {
-		super(emailIN, nameIN, surnameIN, addressIN);
+	public OftenClient(String emailIN, 
+					   String nameIN, 
+					   String surnameIN, 
+					   String addressIN, 
+					   Password passwordIN, 
+					   String birthDayIN) throws IllegalDateException, 
+												 IllegalAgeException, 
+												 IllegalExpireException, 
+												 IllegalSignException{
+		instanceClient(emailIN, nameIN, surnameIN, addressIN);
+		setPassword(passwordIN);
+		setBirthDay(birthDayIN);
 	}
 
 	/* OTHERS */
+	/**
+	 * Agregar una compra a la lista de compras del cliente.
+	 * 
+	 * @param purchaseIN Compra a agregar.
+	 */
+	public void addPurchase(Purchase purchaseIN) {
+		purchaseList.add(purchaseIN);
+	}
+	
+	/**
+	 * Agregar una forma de pago al cliente.
+	 * 
+	 * @param payMethodIN Forma de pago a agregar.
+	 */
+	public void addPayMethod(PayMethod payMethodIN) {
+		payMList.add(payMethodIN);
+	}
+	
+	/**
+	 * Agregar una dirección de entrega al cliente.
+	 * 
+	 * @param addressIN Dirección a agregar.
+	 */
+	public void addAddress(String addressIN) {
+		addrList.add(addressIN);
+	}
+	
 	//TODO Métodos de recuperación de persistencias.
 }

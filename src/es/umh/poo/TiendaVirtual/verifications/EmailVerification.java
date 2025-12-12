@@ -1,5 +1,7 @@
 package es.umh.poo.TiendaVirtual.verifications;
 
+import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.IllegalEmailException;
+
 /**
  * Clase para la verificación del mail
  */
@@ -12,15 +14,11 @@ public abstract class EmailVerification {
 	 * Verifica que sea una dirección email válida.
 	 * 
 	 * @param email Cadena a verificar.
-	 * 
-	 * @return Devuelve true si un email, false si no.
 	 */
-	public boolean isEmail(String email) {
+	public static void isEmail(String email) {
 		
 		// Si no contiene el caracter identificador, lo invalida
 		if(!email.contains(SPECIAL_MAIL_IDENTIFIER))
-			return false;
-		
-		return true; // Si no hay invalidaciones, lo valida
+			throw new IllegalEmailException();
 	}
 }

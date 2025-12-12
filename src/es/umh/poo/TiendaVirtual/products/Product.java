@@ -55,30 +55,24 @@ public abstract class Product {
 	 * Método set para el precio sin impuestos para productos con impuestos específicos.(Overloaded)
 	 * 
 	 * @param priceNoTax Precion sin incluir impuestos.
-	 * 
-	 * @throws NegativePriceException Lanzada para valores de precio negativos.
 	 */
-	public void setPriceNoTax(double priceNoTaxIN, double TAX) throws NegativePriceException{
-		if(priceNoTaxIN >= 0) {
-			this.priceNoTax = priceNoTaxIN;
-			setPriceWTax(TAX); // Actualizo el precio con impuestos con cada cambio en el precio sin ellos.
-		} else {
-			throw new NegativePriceException("No se pueden asignar valores negativos a los precios, has intentado ingresar: " + priceNoTaxIN);
-		}
+	public void setPriceNoTax(double priceNoTaxIN, double TAX){
+		if(priceNoTaxIN < 0)
+			throw new NegativePriceException(priceNoTaxIN);
+		this.priceNoTax = priceNoTaxIN;
+		setPriceWTax(TAX); // Actualizo el precio con impuestos 
+						   // con cada cambio en el precio sin ellos.
 	}
 
 	/**
 	 * Método set para las cantidades disponibles.
 	 * 
 	 * @param amount Cantidad en stock.
-	 * 
-	 * @throws StockQuantityException Lanzada para valores de cantidad negativos.
 	 */
-	public void setAmount(int amountIN) throws StockQuantityException{
-		if(amountIN >= 0)
-			this.amount = amountIN;
-		else
-			throw new StockQuantityException("No se pueden asignar valores negativos a las cantidades de stock, has intentado ingresar: " + amountIN);
+	public void setAmount(int amountIN){
+		if(amountIN < 0)
+			throw new NegativeStockException(amountIN);
+		this.amount = amountIN;
 	}
 
 	/**
@@ -152,7 +146,9 @@ public abstract class Product {
 	 * @param amountIN Cantidad del producto.
 	 * @param priceNoTaxIN Precio libre de impuesto del producto.
 	 */
-	protected void cargarProducto(String descriptIN, int amountIN, double priceNoTaxIN) {
+	protected void instanceProduct(String descriptIN, 
+								  int amountIN, 
+								  double priceNoTaxIN) {
 		setRefCode();
 		setDescript(descriptIN);
 		setAmount(amountIN);
@@ -167,7 +163,10 @@ public abstract class Product {
 	 * @param priceNoTaxIN Precio libre de impuesto del producto.
 	 * @param TAX Impuesto específico del producto.
 	 */
-	protected void cargarProducto(String descriptIN, int amountIN, double priceNoTaxIN, double TAX) {
+	protected void instanceProduct(String descriptIN, 
+								  int amountIN, 
+								  double priceNoTaxIN, 
+								  double TAX) {
 		setRefCode();
 		setDescript(descriptIN);
 		setAmount(amountIN);

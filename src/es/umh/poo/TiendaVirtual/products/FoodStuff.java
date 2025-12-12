@@ -41,7 +41,7 @@ public class FoodStuff extends Product{
 	 * @param expireDayIN Fecha de expiración del producto.
 	 */
 	public FoodStuff(String descriptIN, int amount, double priceNoTaxIN, String expireDayIN) {
-		cargarProducto(descriptIN, amount, priceNoTaxIN, TAX_PART);
+		instanceProduct(descriptIN, amount, priceNoTaxIN, TAX_PART);
 		setExpireDay(expireDayIN);
 	}
 }
