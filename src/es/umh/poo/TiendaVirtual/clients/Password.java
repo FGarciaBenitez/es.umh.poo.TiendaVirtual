@@ -1,12 +1,13 @@
 package es.umh.poo.TiendaVirtual.clients;
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * Clase Password dedicada al manejo de contraseñas.
  */
 public class Password{
 	/* ATRIBUTOS */
-	private String cryptedPwd;
+	private String cryptedPwd = null;
 	
 	/* SETTERS */
 	/**
@@ -15,8 +16,6 @@ public class Password{
 	 * @param pwdIN Contraseña ingresada.
 	 */
 	public void setPwd(String pwdIN) {
-		// TODO (POSIBLE) Pedir contraseña para cambiar la contraseña
-		// Sí o sí se encripta el dato
 		this.cryptedPwd = encryptData(pwdIN);
 	}
 	
@@ -70,8 +69,8 @@ public class Password{
 			String crypted = sb.toString();
 			
 			return crypted;
-		} catch(Exception e) {
-			//TODO Mejorar sistemas de exceptions
+		} catch(NoSuchAlgorithmException e) {
+			System.out.println(e.getMessage());
 			return null;
 		}
 	}

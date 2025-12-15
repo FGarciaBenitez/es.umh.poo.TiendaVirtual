@@ -1,4 +1,4 @@
-package es.umh.poo.TiendaVirtual.exceptions.verificationExceptions;
+package es.umh.poo.TiendaVirtual.exceptions.clientExceptions;
 
 /**
  * Excepción lanzada al recibirse una edad no permitida.

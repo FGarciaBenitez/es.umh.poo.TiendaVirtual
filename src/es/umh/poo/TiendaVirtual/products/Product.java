@@ -1,6 +1,6 @@
 package es.umh.poo.TiendaVirtual.products;
 
-import es.umh.poo.TiendaVirtual.exceptions.productExceptions.*;
+import java.util.Scanner;
 
 /**
  * Clase dedicada a los productos a comprar.
@@ -16,52 +16,38 @@ public abstract class Product {
 	
 	protected static final double TAX_PART = 0.21;
 	
-	private static int nextRefNumber = 1;
+	protected static int nextRefNumber = 1;
 	
 	/* SETTERS */
 	/**
-	 * Método set para el precio con impuestos genéricos.(Overloaded)
+	 * Método set para el precio con impuestos genéricos.
+	 * 
+	 * @param priceWTaxIN Precio con impuestos a agregar.
 	 */
-	private void setPriceWTax() {
-		this.priceWTax = getPriceNoTax() * (1+TAX_PART) ;
+	protected void setPriceWTax(double priceWTaxIN) {
+		this.priceWTax = priceWTaxIN;
 	}
 	
 	/**
-	 * Método set para el precio con impuestos específicos.(Overloaded)
-	 * 
-	 * @param TAX Impuestos en decimales.
-	 */
-	private void setPriceWTax(double TAX) {
-		this.priceWTax = getPriceNoTax() * (1+TAX);
-	}
-	
-	/**
-	 * Método set para el precio sin impuestos para productos con impuestos genéricos.(Overloaded)
-	 * 
-	 * @param priceNoTax Precion sin incluir impuestos.
-	 * 
-	 * @throws NegativePriceException Lanzada para valores de precio negativos.
-	 */
-	public void setPriceNoTax(double priceNoTaxIN) throws NegativePriceException{
-		if(priceNoTaxIN >= 0) {
-			this.priceNoTax = priceNoTaxIN;
-			setPriceWTax(); // Actualizo el precio con impuestos con cada cambio en el precio sin ellos.
-		} else {
-			throw new NegativePriceException("No se pueden asignar valores negativos a los precios, has intentado ingresar: " + priceNoTaxIN);
-		}
-	}
-	
-	/**
-	 * Método set para el precio sin impuestos para productos con impuestos específicos.(Overloaded)
+	 * Método set para el precio sin impuestos para productos con impuestos genéricos.
 	 * 
 	 * @param priceNoTax Precion sin incluir impuestos.
 	 */
-	public void setPriceNoTax(double priceNoTaxIN, double TAX){
-		if(priceNoTaxIN < 0)
-			throw new NegativePriceException(priceNoTaxIN);
-		this.priceNoTax = priceNoTaxIN;
-		setPriceWTax(TAX); // Actualizo el precio con impuestos 
-						   // con cada cambio en el precio sin ellos.
+	public void setPriceNoTax(double priceNoTaxIN){
+		boolean isWrong = true;
+		Scanner scanner = new Scanner(System.in);
+		
+		do {	//Control de entrada para evitar errores
+			if(priceNoTaxIN < 0) {
+				System.out.println("Reingresar precio, no debe ser menor a 0: ");
+				priceNoTaxIN = Double.parseDouble(scanner.nextLine().trim());
+			}else {
+				this.priceNoTax = priceNoTaxIN;
+				isWrong = false;
+			}
+		}while(isWrong);
+		scanner.close();
+		taxPrice(); //Actualizo valor del precio con impuestos
 	}
 
 	/**
@@ -70,9 +56,19 @@ public abstract class Product {
 	 * @param amount Cantidad en stock.
 	 */
 	public void setAmount(int amountIN){
-		if(amountIN < 0)
-			throw new NegativeStockException(amountIN);
-		this.amount = amountIN;
+		boolean isWrong = true;
+		Scanner scanner = new Scanner(System.in);
+		
+		do {	//Control de entrada para evitar errores
+			if(amountIN < 0) {
+				System.out.println("Reingresar precio, no debe ser menor a 0: ");
+				amountIN = Integer.parseInt(scanner.nextLine().trim());
+			}else {
+				this.priceNoTax = amountIN;
+				isWrong = false;
+			}
+		}while(isWrong);
+		scanner.close();
 	}
 
 	/**
@@ -140,37 +136,10 @@ public abstract class Product {
 	
 	/* OTHERS */
 	/**
-	 * Método para cargar un producto con impuestos genéricos nuevo.(Overloaded)
-	 * 
-	 * @param descriptIN Descripción del producto.
-	 * @param amountIN Cantidad del producto.
-	 * @param priceNoTaxIN Precio libre de impuesto del producto.
+	 * Método que aplicará el impuesto pertinente al precio del producto.
 	 */
-	protected void instanceProduct(String descriptIN, 
-								  int amountIN, 
-								  double priceNoTaxIN) {
-		setRefCode();
-		setDescript(descriptIN);
-		setAmount(amountIN);
-		setPriceNoTax(priceNoTaxIN);
-	}
-	
-	/**
-	 * Método para cargar un producto con impuestos específicos nuevo.(Overloaded)
-	 * 
-	 * @param descriptIN Descripción del producto.
-	 * @param amountIN Cantidad del producto.
-	 * @param priceNoTaxIN Precio libre de impuesto del producto.
-	 * @param TAX Impuesto específico del producto.
-	 */
-	protected void instanceProduct(String descriptIN, 
-								  int amountIN, 
-								  double priceNoTaxIN, 
-								  double TAX) {
-		setRefCode();
-		setDescript(descriptIN);
-		setAmount(amountIN);
-		setPriceNoTax(priceNoTaxIN, TAX);
+	protected void taxPrice() {
+		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
 	}
 	
 }

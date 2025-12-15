@@ -1,9 +1,9 @@
 package es.umh.poo.TiendaVirtual.sendmethods;
 
 /**
- * Clase dedicada para los métodos de envío.
+ * Clase abstracta dedicada para los métodos de envío.
  */
-public class SendMethod {
+public abstract class SendMethod {
 	
 	/* ATRIBUTOS */
 	private String description;
@@ -16,7 +16,7 @@ public class SendMethod {
 	 * 
 	 * @param daysToReceive Días que tardará en recibirse la compra.
 	 */
-	private void setDaysToReceive(int daysToReceive) {
+	protected void setDaysToReceive(int daysToReceive) {
 		this.daysToReceive = daysToReceive;
 	}
 
@@ -25,7 +25,7 @@ public class SendMethod {
 	 * 
 	 * @param price Precio del envío.
 	 */
-	private void setPrice(double price) {
+	protected void setPrice(double price) {
 		this.price = price;
 	}
 
@@ -34,7 +34,7 @@ public class SendMethod {
 	 * 
 	 * @param description Descripción del envío.
 	 */
-	private void setDescription(String description) {
+	protected void setDescription(String description) {
 		this.description = description;
 	}
 
@@ -64,39 +64,5 @@ public class SendMethod {
 	 */
 	public String getDescription() {
 		return description;
-	}
-
-	/* BUILDER */
-	/**
-	 * Constructor del método de envío.
-	 */
-	public SendMethod(SendOption option) {
-		switch(option) {
-		
-		case SendOption.TODAY:
-			setDaysToReceive(SendToday.DAYSTORECEIVE);
-			setPrice(SendToday.PRICE);
-			setDescription(SendToday.DESCRIPTION);
-			break;
-			
-		case SendOption.TOMORROW:
-			setDaysToReceive(SendTomorrow.DAYSTORECEIVE);
-			setPrice(SendTomorrow.PRICE);
-			setDescription(SendTomorrow.DESCRIPTION);
-			break;
-			
-		case SendOption.EXPRESS:
-			setDaysToReceive(SendExpress.DAYSTORECEIVE);
-			setPrice(SendExpress.PRICE);
-			setDescription(SendExpress.DESCRIPTION);
-			break;
-			
-		case SendOption.STANDARD:
-			setDaysToReceive(SendStandard.DAYSTORECEIVE);
-			setPrice(SendStandard.PRICE);
-			setDescription(SendStandard.DESCRIPTION);
-			break;
-			
-		}
 	}
 }

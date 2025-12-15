@@ -99,12 +99,30 @@ public class BookStuff extends Product{
 	 * @param autorIN Autor del libro.
 	 * @param editorialIN Editorial del libro.
 	 */
-	public BookStuff(String descriptIN, int amountIN, double priceNoTaxIN, String isbnCodeIN, String titleIN, String autorIN, String editorialIN) {
-		instanceProduct(descriptIN, amountIN, priceNoTaxIN, TAX_PART);
+	public BookStuff(String descriptIN,
+					 int amountIN, 
+					 double priceNoTaxIN, 
+					 String isbnCodeIN, 
+					 String titleIN, 
+					 String autorIN, 
+					 String editorialIN) {
+		setRefCode();
+		setDescript(descriptIN);
+		setAmount(amountIN);
+		setPriceNoTax(priceNoTaxIN);
+		
 		setIsbnCode(isbnCodeIN);
 		setTitle(titleIN);
 		setAutor(autorIN);
 		setEditorial(editorialIN);
 	}
 	
+	/* OTHERS */
+	@Override
+	/**
+	 * Método que aplicará el impuesto pertinente al precio del producto.
+	 */
+	public void taxPrice() {
+		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
+	}
 }

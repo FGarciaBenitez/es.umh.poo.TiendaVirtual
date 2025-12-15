@@ -1,5 +1,7 @@
 package es.umh.poo.TiendaVirtual.products;
 
+import es.umh.poo.TiendaVirtual.verifications.DateVerification;
+
 /**
  * Clase para los productos de alimentación.
  */
@@ -17,7 +19,7 @@ public class FoodStuff extends Product{
 	 * @param expireDay Fecha de expiración.
 	 */
 	public void setExpireDay(String expireDay) {
-		//TODO Verificar fecha
+		DateVerification.validateExpire(expireDay);
 		this.expireDay = expireDay;
 	}
 	
@@ -40,8 +42,24 @@ public class FoodStuff extends Product{
 	 * @param priceNoTaxIN Precio sin impuestos del producto.
 	 * @param expireDayIN Fecha de expiración del producto.
 	 */
-	public FoodStuff(String descriptIN, int amount, double priceNoTaxIN, String expireDayIN) {
-		instanceProduct(descriptIN, amount, priceNoTaxIN, TAX_PART);
+	public FoodStuff(String descriptIN, 
+					 int amountIN, 
+					 double priceNoTaxIN, 
+					 String expireDayIN) {
+		setRefCode();
+		setDescript(descriptIN);
+		setAmount(amountIN);
+		setPriceNoTax(priceNoTaxIN);
+		
 		setExpireDay(expireDayIN);
+	}
+	
+	/* OTHERS */
+	@Override
+	/**
+	 * Método que aplicará el impuesto pertinente al precio del producto.
+	 */
+	public void taxPrice() {
+		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
 	}
 }

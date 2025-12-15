@@ -1,13 +1,13 @@
 package es.umh.poo.TiendaVirtual.exceptions.productExceptions;
 
 /**
- * Excepción lanzada cuando se intente asignar una cantidad de stock negativa a un producto.
+ * Excepción lanzada al recibirse una expiración no permitida.
  * 
  * Unchecked Exception
  * Hereda de IllegalArgumentException
  */
-public class NegativeStockException extends IllegalArgumentException{
-	
+public class IllegalExpireException extends IllegalArgumentException{
+
 	private static final long serialVersionUID = 1L;
 
 	/**
@@ -15,23 +15,23 @@ public class NegativeStockException extends IllegalArgumentException{
 	 * 
 	 * @param message Mensaje a mostrar.
 	 */
-	public NegativeStockException(String message) {
+	public IllegalExpireException(String message) {
 		super(message);
 	}
 	
 	/**
 	 * Constructor en caso de querer especifica el mensaje de error. (Overloaded)
 	 * 
-	 * @param age Edad límite de permisividad.
+	 * @param days Cantidad de días umbral de permisividad.
 	 */
-	public NegativeStockException(int amount) {
-		super("El stock de un producto no puede ser negativo. Valor ingresado : " + amount);
+	public IllegalExpireException(int days) {
+		super("El producto debe expirar, por lo menos, en " + days + "días");
 	}
 	
 	/**
 	 * Constructor en caso de querer dejar el mensaje por defecto. (Overloaded) 
 	 */
-	public NegativeStockException() {
-		super("No se pueden asignar valores negativos al stock");
+	public IllegalExpireException() {
+		super("No es válido el producto por fecha de expiración");
 	}
 }

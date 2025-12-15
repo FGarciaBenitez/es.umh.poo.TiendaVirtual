@@ -6,7 +6,10 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
-import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.*;
+import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.IllegalAgeException;
+import es.umh.poo.TiendaVirtual.exceptions.generalExceptions.*;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.IllegalSignException;
+import es.umh.poo.TiendaVirtual.exceptions.productExceptions.IllegalExpireException;
 
 /**
  * Clase utilizada para las verificaciones de fechas
@@ -14,10 +17,10 @@ import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.*;
 public abstract class DateVerification {
 	
 	// Edad admitida para validación de fecha
-	public static final int ADMITTED_YEARS_OLD = 18;
+	private static final int ADMITTED_YEARS_OLD = 18;
 	
 	// Margen admitido de días hasta la expiración del producto
-	public static final int ADMITTED_EXPIRE_DAYS = 20;
+	private static final int ADMITTED_EXPIRE_DAYS = 20;
 	
 	/**
 	 * Verifica que un cadena sea una fecha válida.
@@ -36,8 +39,7 @@ public abstract class DateVerification {
 			LocalDate date = LocalDate.parse(datestr, formatter);
 			return date;
 		}catch(DateTimeException e) {
-			System.out.println("No es válida la fecha ingresada");
-			return null;
+			throw new IllegalDateException();
 		}
 	}
 	
@@ -53,9 +55,6 @@ public abstract class DateVerification {
 		// Extraigo la fecha válida desde la cadena
 		LocalDate date = validateDate(datestr);
 		
-		if(date == null) // Si la fecha no era válida devuelvo falso
-			throw new IllegalDateException();
-
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
 		LocalDate validBirthDate = LocalDate.now(ZoneId.of("Europa/Madrid"))
 											.minusYears(ADMITTED_YEARS_OLD);
@@ -77,9 +76,6 @@ public abstract class DateVerification {
 		// Extraigo la fecha válida desde la cadena
 		LocalDate date = validateDate(datestr);
 		
-		if(date == null) // Si la fecha no era válida devuelvo falso
-			throw new IllegalDateException();
-		
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
 		LocalDate validExpireDate = LocalDate.now(ZoneId.of("Europa/Madrid")).plusDays(ADMITTED_EXPIRE_DAYS);
 		
@@ -98,9 +94,6 @@ public abstract class DateVerification {
 
 		// Extraigo la fecha válida desde la cadena
 		LocalDate date = validateDate(datestr);
-		
-		if(date == null) // Si la fecha no era válida devuelvo falso
-			throw new IllegalDateException();
 		
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
 		LocalDate validSignDate = LocalDate.now(ZoneId.of("Europa/Madrid"));

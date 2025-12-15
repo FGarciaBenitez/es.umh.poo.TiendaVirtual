@@ -154,6 +154,6 @@ public class Purchase {
 	 * Constructor de la compra.
 	 */
 	public Purchase() {
-		
+		//TODO Completar clase compra
 	}
 }

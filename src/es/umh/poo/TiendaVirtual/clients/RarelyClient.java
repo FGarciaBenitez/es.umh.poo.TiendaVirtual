@@ -1,6 +1,8 @@
 package es.umh.poo.TiendaVirtual.clients;
 
-import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.*;
+import java.util.Scanner;
+
+import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
 
 /**
@@ -28,29 +30,44 @@ public class RarelyClient extends Client{
 	 * @return Devuelve la forma de pago.
 	 */
 	public PayMethod getPayMethod() {
-		// TODO Exceptions del PayMethod
 		return payMethod;
 	}
 	
+	/* BUILDERS */
 	/**
 	 * Constructor de la clase de los clientes ocasionales.
 	 * 
-	 * @param emailIN Mail del cliente.
-	 * @param nameIN Nombre del cliente.
-	 * @param surnameIN Apellido del cliente.
-	 * @param addressIN Dirección del cliente.
-	 * @param payMethodIN Forma de pago del cliente.
+	 * @param nameIN Nombre del invitado.
 	 */
-	public RarelyClient(String emailIN, 
-						String nameIN, 
-						String surnameIN, 
-						String addressIN,
-						PayMethod payMethodIN) throws IllegalDateException, 
-													  IllegalAgeException, 
-													  IllegalExpireException, 
-													  IllegalSignException{
-		instanceClient(emailIN, nameIN, surnameIN, addressIN);
-		setPayMethod(payMethodIN);
+	public RarelyClient(String nameIN) throws IllegalNameException{
+		setName(nameIN);
 	}
 	
+	/* OTHERS */
+	/**
+	 * Método para instanciar e inicializar un cliente invitado.
+	 * 
+	 * @param nameIN Nombre del invitado.
+	 */
+	public RarelyClient initializeGuest(String nameIN) {
+		
+		RarelyClient client = null;
+		boolean isWrong;
+		Scanner scanner = new Scanner(System.in);
+		
+		do {
+			isWrong = false;
+			try {
+				client = new RarelyClient(nameIN);
+				return client;
+			}catch(IllegalNameException eName) {
+				isWrong = true;
+				System.out.println("Reingresar nombre: ");
+				nameIN = scanner.nextLine().trim();
+			}
+		}while(isWrong);
+		
+		scanner.close();
+		return client;
+	}
 }

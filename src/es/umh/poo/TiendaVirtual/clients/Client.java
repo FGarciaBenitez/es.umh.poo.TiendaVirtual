@@ -6,13 +6,13 @@ import es.umh.poo.TiendaVirtual.verifications.EmailVerification;
 /**
  * Clase Client dedicada a los clientes generales de la Tienda.
  */
-public class Client {
+public abstract class Client {
 	
 	/* ATRIBUTOS */
-	protected String email;
-	protected String name;
-	protected String surname;
-	protected String address;
+	private String email;
+	private String name;
+	private String surname;
+	private String address;
 	
 	/* SETTERS */
 	/**

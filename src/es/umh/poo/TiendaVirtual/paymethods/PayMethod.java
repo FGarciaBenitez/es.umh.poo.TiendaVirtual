@@ -1,6 +1,7 @@
 package es.umh.poo.TiendaVirtual.paymethods;
 
 import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 /**
  * Clase abstracta de donde heredarán todos los métodos de pagos.
@@ -18,7 +19,7 @@ public abstract class PayMethod {
 	 * 
 	 * @return Devuelve el dato encriptado.
 	 */
-	protected String encryptData(String data) {
+	protected static String encryptData(String data) {
 		try {
 			// Obtengo instancia del tipo de algoritmo
 			MessageDigest msg = MessageDigest.getInstance("SHA-1");
@@ -39,8 +40,11 @@ public abstract class PayMethod {
 			String crypted = sb.toString();
 			
 			return crypted;
-		} catch(Exception e) {
-			//TODO Mejorar sistemas de exceptions
+		}catch(NoSuchAlgorithmException eAlgorithm) {
+			eAlgorithm.getMessage();
+			return null;
+		}catch(Exception e) {
+			e.getMessage();
 			return null;
 		}
 	}

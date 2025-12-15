@@ -1,6 +1,6 @@
 package es.umh.poo.TiendaVirtual.verifications;
 
-import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.IllegalEmailException;
+import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.IllegalEmailException;
 
 /**
  * Clase para la verificación del mail
@@ -8,7 +8,7 @@ import es.umh.poo.TiendaVirtual.exceptions.verificationExceptions.IllegalEmailEx
 public abstract class EmailVerification {
 	
 	// Identificador de que es un email.
-	public static final CharSequence SPECIAL_MAIL_IDENTIFIER = "@";
+	private static final CharSequence SPECIAL_MAIL_IDENTIFIER = "@";
 	
 	/**
 	 * Verifica que sea una dirección email válida.

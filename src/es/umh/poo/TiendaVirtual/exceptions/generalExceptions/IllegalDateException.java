@@ -1,12 +1,12 @@
-package es.umh.poo.TiendaVirtual.exceptions.verificationExceptions;
+package es.umh.poo.TiendaVirtual.exceptions.generalExceptions;
 
 /**
- * Excepción lanzada al recibirse una fecha de alta no válida.
+ * Excepción lanzada al recibirse una fecha no válida.
  * 
  * Unchecked Exception
  * Hereda de IllegalArgumentException
  */
-public class IllegalSignException extends IllegalArgumentException{
+public class IllegalDateException extends IllegalArgumentException {
 
 	private static final long serialVersionUID = 1L;
 
@@ -15,14 +15,14 @@ public class IllegalSignException extends IllegalArgumentException{
 	 * 
 	 * @param message Mensaje a mostrar.
 	 */
-	public IllegalSignException(String message) {
+	public IllegalDateException(String message) {
 		super(message);
 	}
 	
 	/**
 	 * Constructor en caso de querer dejar el mensaje por defecto. (Overloaded) 
 	 */
-	public IllegalSignException() {
-		super("No es válida la fecha de alta ingresada");
+	public IllegalDateException() {
+		super("No es válida la fecha ingresada");
 	}
 }
