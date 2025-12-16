@@ -1,5 +1,6 @@
 package es.umh.poo.TiendaVirtual.products;
 
+import es.umh.poo.TiendaVirtual.exceptions.productExceptions.*;
 import es.umh.poo.TiendaVirtual.verifications.DateVerification;
 
 /**
@@ -41,17 +42,56 @@ public class FoodStuff extends Product{
 	 * @param amount Stock del producto.
 	 * @param priceNoTaxIN Precio sin impuestos del producto.
 	 * @param expireDayIN Fecha de expiración del producto.
+	 * 
+	 * @throws NegativePriceException Excepción lanzada para precios negativos.
+	 * @throws NegativeStockException Excepción lanzada para cantidades negativas de productos.
 	 */
-	public FoodStuff(String descriptIN, 
+	private FoodStuff(String descriptIN, 
 					 int amountIN, 
 					 double priceNoTaxIN, 
-					 String expireDayIN) {
+					 String expireDayIN) throws NegativePriceException,
+												NegativeStockException,
+												IllegalExpireException{
+		productType = this.getClass().getName();
+		
 		setRefCode();
 		setDescript(descriptIN);
 		setAmount(amountIN);
 		setPriceNoTax(priceNoTaxIN);
 		
 		setExpireDay(expireDayIN);
+	}
+	
+	/* CONTROL INSTANCE */
+	/**
+	 * Método para instanciación de productos alimenticios de manera controlada.
+	 * 
+	 * @param descriptIN Descripción del producto.
+	 * @param amount Stock del producto.
+	 * @param priceNoTaxIN Precio sin impuestos del producto.
+	 * @param expireDayIN Fecha de expiración del producto.
+	 * 
+	 * @return Devuelve la instancia del objeto.
+	 */
+	public static FoodStuff instanceProduct(String descriptIN, 
+			 					     		int amountIN, 
+			 					     		double priceNoTaxIN, 
+			 					     		String expireDayIN) {
+		FoodStuff food = null;
+		try {
+			food = new FoodStuff(descriptIN, 
+					  			 amountIN, 
+								 priceNoTaxIN, 
+								 expireDayIN);
+			return food;
+		}catch(NegativePriceException ePrice) {
+			System.out.println(ePrice.getMessage());
+		}catch(NegativeStockException eAmount) {
+			System.out.println(eAmount.getMessage());
+		}catch(IllegalExpireException eExpire) {
+			System.out.println(eExpire.getMessage());
+		} //Agregar catch para nuevas excepciones
+		return null;
 	}
 	
 	/* OTHERS */

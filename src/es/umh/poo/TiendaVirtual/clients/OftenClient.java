@@ -1,7 +1,6 @@
 package es.umh.poo.TiendaVirtual.clients;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 
 import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
 import es.umh.poo.TiendaVirtual.exceptions.generalExceptions.IllegalDateException;
@@ -181,53 +180,31 @@ public class OftenClient extends Client{
 									String birthDayIN){
 		
 		OftenClient client = null;
-		boolean isWrong;
-		Scanner scanner = new Scanner(System.in);
 		
-		do {
-			isWrong = false;
-			try {
-				client = new OftenClient(emailIN, 
-					     				 nameIN, 
-					     				 surnameIN, 
-					     				 addressIN, 
-					     				 passwordIN, 
-					     				 birthDayIN);
-				scanner.close();
-				return client;
-			}catch(IllegalEmailException eEmail) {
-				isWrong = true;
-				System.out.println("Reingresar el email: ");
-				emailIN = scanner.nextLine().trim();
-			}catch(IllegalNameException eName) {
-				isWrong = true;
-				System.out.println("Reingresar el nombre: ");
-				nameIN = scanner.nextLine().trim();
-			}catch(IllegalSurnameException eSurname) {
-				isWrong = true;
-				System.out.println("Reingresar el apellido: ");
-				surnameIN = scanner.nextLine().trim();
-			}catch(IllegalAddressException eAddress) {
-				isWrong = true;
-				System.out.println("Reingresar el dirección de envío: ");
-				addressIN = scanner.nextLine().trim();
-			}catch(IllegalPasswordException ePassword) {
-				isWrong = true;
-				System.out.println("Reingresar el contraseña: ");
-				passwordIN = scanner.nextLine().trim();
-			}catch(IllegalDateException eInvalidDate) {
-				isWrong = true;
-				System.out.println("Reingresar el fecha de nacimiento: ");
-				birthDayIN = scanner.nextLine().trim();
-			}catch(IllegalAgeException eAge) {
-				isWrong = true;
-				System.out.println("Reingresar el fecha de nacimiento: ");
-				birthDayIN = scanner.nextLine().trim();
-			}
-		}while(isWrong);
-		
-		scanner.close();
-		return client;
+		try {
+			client = new OftenClient(emailIN, 
+				     				 nameIN, 
+				     				 surnameIN, 
+				     				 addressIN, 
+				     				 passwordIN, 
+				     				 birthDayIN);
+			return client;
+		}catch(IllegalEmailException eEmail) {
+			System.out.println(eEmail.getMessage());
+		}catch(IllegalNameException eName) {
+			System.out.println(eName.getMessage());
+		}catch(IllegalSurnameException eSurname) {
+			System.out.println(eSurname.getMessage());
+		}catch(IllegalAddressException eAddress) {
+			System.out.println(eAddress.getMessage());
+		}catch(IllegalPasswordException ePassword) {
+			System.out.println(ePassword.getMessage());
+		}catch(IllegalDateException eInvalidDate) {
+			System.out.println(eInvalidDate.getMessage());
+		}catch(IllegalAgeException eAge) {
+			System.out.println(eAge.getMessage());
+		}
+		return null;
 	}
 	
 	/**

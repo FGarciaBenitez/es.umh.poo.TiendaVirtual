@@ -15,7 +15,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
-import es.umh.poo.TiendaVirtual.products.Product;
+import es.umh.poo.TiendaVirtual.products.*;
 
 public abstract class ProductPersist {
 	
@@ -23,7 +23,20 @@ public abstract class ProductPersist {
 	
 	private static final String PRODUCT_PATH = "./src/data/products.txt";
 	
+	public static void persistProductListToList(ArrayList<Product> productListIN) {
+		if(productList == null) {
+			productList = new ArrayList<Product>();
+		}
+		for(Product product : productListIN) {
+			productList.add(product);
+		}
+		persistToJson();
+	}
+	
 	public static void persistProductToList(Product product) {
+		if(productList == null) {
+			productList = new ArrayList<Product>();
+		}
 		productList.add(product);
 		persistToJson();
 	}
@@ -34,10 +47,16 @@ public abstract class ProductPersist {
 		return productList;
 	}
 	
-	public static void persistToJson() {
+	private static void persistToJson() {
 		
-    	// Creo un objeto Gson
-    	Gson gson = new GsonBuilder().create();
+		RuntimeTypeAdapterFactory<Product> runtimeTypeAdapterFactory = RuntimeTypeAdapterFactory
+			    .of(Product.class, "productType")
+			    .registerSubtype(DiskStuff.class, DiskStuff.class.getName())
+			    .registerSubtype(BookStuff.class, BookStuff.class.getName())
+			    .registerSubtype(FoodStuff.class, FoodStuff.class.getName());
+    	
+		Gson gson = new GsonBuilder().registerTypeAdapterFactory(runtimeTypeAdapterFactory).create();
+			
 					
 		// Serializo la lista de registros
         String registrosSerializados = gson.toJson(productList);
@@ -72,7 +91,7 @@ public abstract class ProductPersist {
 	/**
      * Carga la lista de registros a partir del fichero en formato JSON.
      */
-    public static void loadFromJson() {
+    private static void loadFromJson() {
         String cadena = "";
 
         try {
@@ -111,14 +130,18 @@ public abstract class ProductPersist {
         // Si la cadena no está vacía, trataré la información
         if (!cadena.isEmpty()) {
         	
-        	// Creo un objeto Gson
-        	Gson gson = new GsonBuilder().create();
-			
-        	// Indico la clase de los objetos involucrados en la lista de tipos
-    		Type listType = new TypeToken<ArrayList<Product>>(){}.getType();
-    		
-    		// Deserializo a mi atributo de clase
-    		productList = gson.fromJson(cadena.split("\\n")[0], listType);        	
+        	RuntimeTypeAdapterFactory<Product> runtimeTypeAdapterFactory = RuntimeTypeAdapterFactory
+    			    .of(Product.class, "productType")
+    			    .registerSubtype(DiskStuff.class, DiskStuff.class.getName())
+    			    .registerSubtype(BookStuff.class, BookStuff.class.getName())
+    			    .registerSubtype(FoodStuff.class, FoodStuff.class.getName());
+        	
+    		Gson gson = new GsonBuilder().registerTypeAdapterFactory(runtimeTypeAdapterFactory).create();
+    			
+    			
+        	Type listType = new TypeToken<ArrayList<Product>>(){}.getType();
+        		
+        	productList = gson.fromJson(cadena.split("\\n")[0], listType);        	
         }
     }
 }

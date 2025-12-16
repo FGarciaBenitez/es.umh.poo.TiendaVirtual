@@ -1,6 +1,6 @@
 package es.umh.poo.TiendaVirtual.products;
 
-import java.util.Scanner;
+import es.umh.poo.TiendaVirtual.exceptions.productExceptions.*;
 
 /**
  * Clase dedicada a los productos a comprar.
@@ -18,7 +18,9 @@ public abstract class Product {
 	
 	protected static int nextRefNumber = 1;
 	
-	/* SETTERS */
+	public String productType;
+	
+	/* SETTERS */ 
 	/**
 	 * Método set para el precio con impuestos genéricos.
 	 * 
@@ -34,20 +36,10 @@ public abstract class Product {
 	 * @param priceNoTax Precion sin incluir impuestos.
 	 */
 	public void setPriceNoTax(double priceNoTaxIN){
-		boolean isWrong = true;
-		Scanner scanner = new Scanner(System.in);
-		
-		do {	//Control de entrada para evitar errores
-			if(priceNoTaxIN < 0) {
-				System.out.println("Reingresar precio, no debe ser menor a 0: ");
-				priceNoTaxIN = Double.parseDouble(scanner.nextLine().trim());
-			}else {
-				this.priceNoTax = priceNoTaxIN;
-				isWrong = false;
-			}
-		}while(isWrong);
-		scanner.close();
-		taxPrice(); //Actualizo valor del precio con impuestos
+		if(priceNoTaxIN < 0) 
+			throw new NegativePriceException(priceNoTaxIN);
+		this.priceNoTax = priceNoTaxIN;
+		taxPrice();
 	}
 
 	/**
@@ -56,19 +48,10 @@ public abstract class Product {
 	 * @param amount Cantidad en stock.
 	 */
 	public void setAmount(int amountIN){
-		boolean isWrong = true;
-		Scanner scanner = new Scanner(System.in);
-		
-		do {	//Control de entrada para evitar errores
-			if(amountIN < 0) {
-				System.out.println("Reingresar precio, no debe ser menor a 0: ");
-				amountIN = Integer.parseInt(scanner.nextLine().trim());
-			}else {
-				this.priceNoTax = amountIN;
-				isWrong = false;
-			}
-		}while(isWrong);
-		scanner.close();
+		if(amountIN < 0) {
+			throw new NegativeStockException(amount);
+		}
+		this.priceNoTax = amountIN;
 	}
 
 	/**

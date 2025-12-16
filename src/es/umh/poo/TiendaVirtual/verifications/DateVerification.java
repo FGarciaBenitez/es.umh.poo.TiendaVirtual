@@ -22,6 +22,8 @@ public abstract class DateVerification {
 	// Margen admitido de días hasta la expiración del producto
 	private static final int ADMITTED_EXPIRE_DAYS = 20;
 	
+	private static final String GMT = "Europe/Paris";
+	
 	/**
 	 * Verifica que un cadena sea una fecha válida.
 	 * 
@@ -56,7 +58,7 @@ public abstract class DateVerification {
 		LocalDate date = validateDate(datestr);
 		
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
-		LocalDate validBirthDate = LocalDate.now(ZoneId.of("Europa/Madrid"))
+		LocalDate validBirthDate = LocalDate.now(ZoneId.of(GMT))
 											.minusYears(ADMITTED_YEARS_OLD);
 		
 		
@@ -77,7 +79,7 @@ public abstract class DateVerification {
 		LocalDate date = validateDate(datestr);
 		
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
-		LocalDate validExpireDate = LocalDate.now(ZoneId.of("Europa/Madrid")).plusDays(ADMITTED_EXPIRE_DAYS);
+		LocalDate validExpireDate = LocalDate.now(ZoneId.of(GMT)).plusDays(ADMITTED_EXPIRE_DAYS);
 		
 		if(date.isBefore(validExpireDate)) 							// Si la expiración es menor a la admitida
 			throw new IllegalExpireException(ADMITTED_EXPIRE_DAYS);	// invalido la fecha.
@@ -96,7 +98,7 @@ public abstract class DateVerification {
 		LocalDate date = validateDate(datestr);
 		
 		// Extraigo la fecha de nacimiento más cercana válida para cumplir requisito de edad.
-		LocalDate validSignDate = LocalDate.now(ZoneId.of("Europa/Madrid"));
+		LocalDate validSignDate = LocalDate.now(ZoneId.of(GMT));
 		
 		if(date.isAfter(validSignDate)) 		// Si el alta no es una fecha pasada
 			throw new IllegalSignException();	// invalido la fecha.

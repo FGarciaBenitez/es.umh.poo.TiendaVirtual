@@ -14,6 +14,8 @@ public abstract class Client {
 	private String surname;
 	private String address;
 	
+	public String clientType;
+	
 	/* SETTERS */
 	/**
 	 * Método set para la dirección, requiere un objeto del tipo Address.
@@ -108,6 +110,8 @@ public abstract class Client {
 			 					  String nameIN, 
 								  String surnameIN, 
 								  String addressIN){
+		clientType = this.getClass().getName();
+		
 		setEmail(emailIN);
 		setName(surnameIN);
 		setSurname(surnameIN);

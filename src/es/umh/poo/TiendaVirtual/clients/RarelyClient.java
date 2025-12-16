@@ -1,7 +1,5 @@
 package es.umh.poo.TiendaVirtual.clients;
 
-import java.util.Scanner;
-
 import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
 
@@ -52,22 +50,13 @@ public class RarelyClient extends Client{
 	public RarelyClient initializeGuest(String nameIN) {
 		
 		RarelyClient client = null;
-		boolean isWrong;
-		Scanner scanner = new Scanner(System.in);
 		
-		do {
-			isWrong = false;
-			try {
-				client = new RarelyClient(nameIN);
-				return client;
-			}catch(IllegalNameException eName) {
-				isWrong = true;
-				System.out.println("Reingresar nombre: ");
-				nameIN = scanner.nextLine().trim();
-			}
-		}while(isWrong);
-		
-		scanner.close();
-		return client;
+		try {
+			client = new RarelyClient(nameIN);
+			return client;
+		}catch(IllegalNameException eName) {
+			System.out.println(eName.getMessage());
+		}
+		return null;
 	}
 }

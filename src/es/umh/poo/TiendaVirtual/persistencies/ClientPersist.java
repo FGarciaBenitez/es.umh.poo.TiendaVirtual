@@ -16,6 +16,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import es.umh.poo.TiendaVirtual.clients.Client;
+import es.umh.poo.TiendaVirtual.clients.OftenClient;
 
 public abstract class ClientPersist {
 	
@@ -23,7 +24,20 @@ public abstract class ClientPersist {
 	
 	private static final String CLIENT_PATH = "./src/data/clients.txt";
 	
+	public static void persistClientListToList(ArrayList<Client> clientListIN) {
+		if(clientList == null) {
+			clientList = new ArrayList<Client>();
+		}
+		for(Client client : clientListIN) {
+			clientList.add(client);
+		}
+		persistToJson();
+	}
+	
 	public static void persistClientToList(Client client) {
+		if(clientList == null) {
+			clientList = new ArrayList<Client>();
+		}
 		clientList.add(client);
 		persistToJson();
 	}
@@ -34,10 +48,14 @@ public abstract class ClientPersist {
 		return clientList;
 	}
 	
-	public static void persistToJson() {
+	private static void persistToJson() {
 		
+		RuntimeTypeAdapterFactory<Client> runtimeTypeAdapterFactory = RuntimeTypeAdapterFactory
+			    .of(Client.class, "clientType")
+			    .registerSubtype(OftenClient.class, OftenClient.class.getName());
+    	
     	// Creo un objeto Gson
-    	Gson gson = new GsonBuilder().create();
+    	Gson gson = new GsonBuilder().registerTypeAdapterFactory(runtimeTypeAdapterFactory).create();
 					
 		// Serializo la lista de registros
         String registrosSerializados = gson.toJson(clientList);
@@ -72,7 +90,7 @@ public abstract class ClientPersist {
 	/**
      * Carga la lista de registros a partir del fichero en formato JSON.
      */
-    public static void loadFromJson() {
+    private static void loadFromJson() {
         String cadena = "";
 
         try {
@@ -111,8 +129,12 @@ public abstract class ClientPersist {
         // Si la cadena no está vacía, trataré la información
         if (!cadena.isEmpty()) {
         	
+        	RuntimeTypeAdapterFactory<Client> runtimeTypeAdapterFactory = RuntimeTypeAdapterFactory
+    			    .of(Client.class, "clientType")
+    			    .registerSubtype(OftenClient.class, OftenClient.class.getName());
+        	
         	// Creo un objeto Gson
-        	Gson gson = new GsonBuilder().create();
+        	Gson gson = new GsonBuilder().registerTypeAdapterFactory(runtimeTypeAdapterFactory).create();
 			
         	// Indico la clase de los objetos involucrados en la lista de tipos
     		Type listType = new TypeToken<ArrayList<Client>>(){}.getType();

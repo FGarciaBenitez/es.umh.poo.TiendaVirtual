@@ -1,5 +1,8 @@
 package es.umh.poo.TiendaVirtual.products;
 
+import es.umh.poo.TiendaVirtual.exceptions.productExceptions.NegativePriceException;
+import es.umh.poo.TiendaVirtual.exceptions.productExceptions.NegativeStockException;
+
 /**
  * Clase de los productos del tipo Libro.
  */
@@ -98,14 +101,20 @@ public class BookStuff extends Product{
 	 * @param titleIN Título del libro.
 	 * @param autorIN Autor del libro.
 	 * @param editorialIN Editorial del libro.
+	 * 
+	 * @throws NegativePriceException Excepción lanzada para precios negativos.
+	 * @throws NegativeStockException Excepción lanzada para cantidades negativas de productos.
 	 */
-	public BookStuff(String descriptIN,
-					 int amountIN, 
-					 double priceNoTaxIN, 
-					 String isbnCodeIN, 
-					 String titleIN, 
-					 String autorIN, 
-					 String editorialIN) {
+	private BookStuff(String descriptIN,
+					  int amountIN, 
+					  double priceNoTaxIN, 
+					  String isbnCodeIN, 
+					  String titleIN, 
+					  String autorIN, 
+					  String editorialIN) throws NegativePriceException,
+												 NegativeStockException{
+		productType = this.getClass().getName();
+		
 		setRefCode();
 		setDescript(descriptIN);
 		setAmount(amountIN);
@@ -118,6 +127,44 @@ public class BookStuff extends Product{
 	}
 	
 	/* OTHERS */
+	/**
+	 * Método para la instanciación controlada de libros.
+	 * 
+	 * @param descriptIN Decripción del libro.
+	 * @param amountIN Stock del libro.
+	 * @param priceNoTaxIN Precio sin impuestos del libro.
+	 * @param isbnCodeIN Código ISBN del libro.
+	 * @param titleIN Título del libro.
+	 * @param autorIN Autor del libro.
+	 * @param editorialIN Editorial del libro.
+	 * 
+	 * @return Devuelve la instancia del objeto.
+	 */
+	public static BookStuff instanceProduct(String descriptIN,
+			   				 	            int amountIN, 
+			   				 	            double priceNoTaxIN, 
+			   				                String isbnCodeIN, 
+								            String titleIN, 
+								            String autorIN, 
+								            String editorialIN) {
+		BookStuff book = null;
+		try {
+			book = new BookStuff(descriptIN,
+								 amountIN,
+								 priceNoTaxIN, 
+								 isbnCodeIN, 
+								 titleIN, 
+								 autorIN, 
+								 editorialIN);
+			return book;
+		}catch(NegativePriceException ePrice) {
+			System.out.println(ePrice.getMessage());
+		}catch(NegativeStockException eAmount) {
+			System.out.println(eAmount.getMessage());
+		} //Agregar catch para nuevas excepciones
+		return null;
+	}
+	
 	@Override
 	/**
 	 * Método que aplicará el impuesto pertinente al precio del producto.

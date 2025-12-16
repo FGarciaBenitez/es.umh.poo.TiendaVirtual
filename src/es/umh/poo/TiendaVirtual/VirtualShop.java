@@ -35,8 +35,8 @@ public class VirtualShop {
 	 * @return Devuelve la tienda virtual.
 	 */
 	public VirtualShop getInstance() {
-		if(isShopCreated == true) // Si la tienda ya ha sido creada, la devuelve
-			return Shop;
+		if(isShopCreated == true) 
+			return Shop;	// Si la tienda ya ha sido creada, la devuelve
 		
 		Shop = new VirtualShop();
 		isShopCreated = true;
@@ -71,11 +71,13 @@ public class VirtualShop {
 		OftenClient posibleClient = (OftenClient)searchByEmail(emailIN);
 		
 		if(posibleClient == null)
-			return null;
+			return null;	//Devuelve nulo si no se encontró el cliente
 		
 		if(!cryptedPwdIN.getPwd().equals(posibleClient.getPassword()))
-			return null;
+			return null;	//Devuelve nulo si la contraseña no coincide
 		
 		return posibleClient;
 	}
+	
+	
 }
