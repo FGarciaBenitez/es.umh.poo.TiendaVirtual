@@ -1,7 +1,7 @@
 package es.umh.poo.TiendaVirtual.exceptions.productExceptions;
 
 /**
- * Excepción lanzada al recibirse una expiración no permitida.
+ * Excepción lanzada al recibirse una fecha de caducidad de producto no permitida.
  * 
  * Unchecked Exception
  * Hereda de IllegalArgumentException

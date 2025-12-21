@@ -10,6 +10,8 @@ public abstract class SendMethod {
 	private double price;
 	private int daysToReceive;
 	
+	public String sendMethodType;
+	
 	/* SETTER */
 	/**
 	 * Método set para los días que tardará en hacerse el envío de la compra.

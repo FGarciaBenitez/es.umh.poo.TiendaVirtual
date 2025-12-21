@@ -1,6 +1,5 @@
 package es.umh.poo.TiendaVirtual.clients;
 
-import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
 
 /**
@@ -13,9 +12,9 @@ public class RarelyClient extends Client{
 	
 	/* SETTERS */
 	/**
-	 * Método set de la forma de pago.
+	 * Método set de la forma de pago del cliente.
 	 * 
-	 * @param payMethodIN Forma de pago.
+	 * @param payMethodIN Forma de pago del cliente.
 	 */
 	public void setPayMethod(PayMethod payMethodIN) {
 		this.payMethod = payMethodIN;
@@ -23,9 +22,9 @@ public class RarelyClient extends Client{
 	
 	/* GETTERS */
 	/**
-	 * Método get de la forma de pago.
+	 * Método get de la forma de pago del cliente.
 	 * 
-	 * @return Devuelve la forma de pago.
+	 * @return Devuelve la forma de pago del cliente.
 	 */
 	public PayMethod getPayMethod() {
 		return payMethod;
@@ -34,29 +33,9 @@ public class RarelyClient extends Client{
 	/* BUILDERS */
 	/**
 	 * Constructor de la clase de los clientes ocasionales.
-	 * 
-	 * @param nameIN Nombre del invitado.
 	 */
-	public RarelyClient(String nameIN) throws IllegalNameException{
-		setName(nameIN);
+	public RarelyClient(){
 	}
 	
 	/* OTHERS */
-	/**
-	 * Método para instanciar e inicializar un cliente invitado.
-	 * 
-	 * @param nameIN Nombre del invitado.
-	 */
-	public RarelyClient initializeGuest(String nameIN) {
-		
-		RarelyClient client = null;
-		
-		try {
-			client = new RarelyClient(nameIN);
-			return client;
-		}catch(IllegalNameException eName) {
-			System.out.println(eName.getMessage());
-		}
-		return null;
-	}
 }

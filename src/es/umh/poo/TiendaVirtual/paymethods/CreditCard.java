@@ -1,13 +1,17 @@
 package es.umh.poo.TiendaVirtual.paymethods;
 
-import java.util.Scanner;
 
 import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.ExpiredCardException;
 import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.InvalidNumberCardException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidCVCException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidExpireDateException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidHolderException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidNumberCardException;
+import es.umh.poo.TiendaVirtual.menu.ColorMenu;
 import es.umh.poo.TiendaVirtual.verifications.paymethodVerifications.CreditCardVerification;
 
 /**
- * Clase utilizada para tratar una tarjeta de crédito
+ * Clase utilizada para el manejo una tarjeta de crédito.
  */
 public class CreditCard extends PayMethod {
 	
@@ -19,75 +23,97 @@ public class CreditCard extends PayMethod {
 	
 	/* SETTERS */
 	/**
-	 * Método set del código cvc.
+	 * Método set del código cvc de la tarjeta de crédito. No puede recibir un valor vacío. El valor es almacenado encriptado.
 	 * 
-	 * @param cvcCode Código cvc.
+	 * @param cvcCodeIN Código cvc de la tarjeta de crédito.
+	 * 
+	 * @throws VoidCVCException Excepción lanzada al recibir el código cvc vacío.
 	 */
-	private void setCvcCode(String cvcCodeIN) {
-		this.cvcCode = encryptData(cvcCodeIN);;
+	public void setCvcCode(String cvcCodeIN) throws VoidCVCException {
+		if(cvcCodeIN.length() == 0)
+			throw new VoidCVCException();
+		this.cvcCode = encryptData(cvcCodeIN);
 	}
 	
 	/**
-	 * Método set de la fecha de expiración de la tarjeta.
+	 * Método set de la fecha de expiración de la tarjeta de crédito. No puede recibir un valor vacío. El valor es almacenado encriptado.
 	 * 
-	 * @param expireDate Fecha de expiración de la tarjeta.
+	 * @param expireDateIN Fecha de expiración de la tarjeta de crédito.
+	 * 
+	 * @throws ExpiredCardException Excepción lanzada al ingresar tarjetas de crédito expiradas.
+	 * @throws VoidExpireDateException Excepción lanzada al recibir fechas de caducidad vacías.
 	 */
-	private void setExpireDate(String expireDateIN) {
+	public void setExpireDate(String expireDateIN) throws ExpiredCardException,
+														  VoidExpireDateException{
+		if(expireDateIN.length() == 0)
+			throw new VoidExpireDateException();
+		// Verifica que el mes de expiración de la tarjeta sea válida, sino lanza una excepción
 		CreditCardVerification.expireMonthVerification(expireDateIN);
 		this.expireDate = encryptData(expireDateIN);
 	}
 	
 	/**
-	 * Método set del número de la tarjeta.
+	 * Método set del número de la tarjeta de crédito. No puede recibir un valor vacío. El valor es almacenado encriptado.
 	 * 
-	 * @param numberCard Número de la tarjeta.
+	 * @param numberCardIN Número de la tarjeta de crédito.
+	 * 
+	 * @throws InvalidNumberCardException Excepción lanzada por números de tarjeta inválidos.
+	 * @throws VoidNumberCardException Excepción lanzada al recibir números de tarjeta vacíos.
 	 */
-	private void setNumberCard(String numberCardIN) {
+	public void setNumberCard(String numberCardIN) throws InvalidNumberCardException,
+														  VoidNumberCardException{
+		if(numberCardIN.length() == 0)
+			throw new VoidNumberCardException();
+		// Verifica que el número de la tarjeta sea válido, sino lanza una excepción
 		CreditCardVerification.numberCardVerification(numberCardIN);
-		this.numberCard = encryptData(numberCardIN);
+		this.numberCard = numberCardIN;
 	}
 	
 	/**
-	 * Método set del titular de la tarjeta.
+	 * Método set del titular de la tarjeta de crédito. No puede recibir un valor vacío. El valor es almacenado encriptado.
 	 * 
-	 * @param holder Titular de la tarjeta.
+	 * @param holderIN Titular de la tarjeta de crédito.
+	 * 
+	 * @throws VoidHolderException Excepción lanzada al recibir un titular vacío.
 	 */
-	private void setHolder(String holderIN) {
+	public void setHolder(String holderIN) throws VoidHolderException{
+		if(holderIN.length() == 0)
+			throw new VoidHolderException();
 		this.holder = encryptData(holderIN);
 	}
 	
 	/* GETTERS */
 	/**
-	 * Método get al código CVC.
+	 * Método get al código CVC de la tarjeta de crédito.
 	 * 
-	 * @return Devuelve el código CVC.
+	 * @return Devuelve el código CVC de la tarjeta de crédito.
 	 */
 	public String getCvcCode() {
 		return cvcCode;
 	}
 	
 	/**
-	 * Método get a la fecha de expiración.
+	 * Método get a la fecha de expiración de la tarjeta de crédito.
 	 * 
-	 * @return Devuelve la fecha de expiración.
+	 * @return Devuelve la fecha de expiración de la tarjeta de crédito.
 	 */
 	public String getExpireDate() {
 		return expireDate;
 	}
 	
 	/**
-	 * Método get al número de la tarjeta.
+	 * Método get al número de la tarjeta de crédito. Se tapan los primeros 10 dígitos.
 	 * 
-	 * @return Devuelve el número de la tarjeta.
+	 * @return Devuelve el número de la tarjeta de la tarjeta de crédito.
 	 */
 	public String getNumberCard() {
-		return numberCard;
+		return "**********" + numberCard.substring(10);
 	}
 	
 	/**
-	 * Método get al titular de la tarjeta.
+	 * Método get al titular de la tarjeta de crédito.
 	 * 
-	 * @return Devuelve el titular de la tarjeta.
+	 * @return Devuelve el titular de la tarjeta de crédito.
 	 */
 	public String getHolder() {
 		return holder;
@@ -96,88 +122,15 @@ public class CreditCard extends PayMethod {
 	/* BUILDERS */
 	/**
 	 * Método constructor de la tarjeta de crédito.
-	 * 
-	 * @param holderIN Titular de la tarjeta.
-	 * @param numberCardIN Número de la tarjeta.
-	 * @param expireDateIN Fecha de expirado de la tarjeta.
-	 * @param cvcCodeIN Código CVC de la tarjeta.
-	 * 
-	 * @throws ExpiredCardException Excepción lanzada al ingresar tarjetas de crédito expiradas.
-	 * @throws InvalidNumberCardException Excepciónlanzada por números de tarjeta inválidos.
 	 */
-	private CreditCard(String holderIN, 
-					  String numberCardIN, 
-					  String expireDateIN, 
-					  String cvcCodeIN) throws ExpiredCardException,
-											   InvalidNumberCardException{
-		setHolder(holderIN);
-		setNumberCard(numberCardIN);
-		setExpireDate(expireDateIN);
-		setCvcCode(cvcCodeIN);
+	public CreditCard(){
 	}
 	
 	/* OTHERS */
 	/**
-	 * Método para inicializar e instanciar una tarjeta de crédito de manera controlada.
-	 * 
-	 * @param holderIN Titular de la tarjeta de crédito.
-	 * @param numberCardIN Número de la tarjeta de crédito.
-	 * @param expireDateIN Fecha de expiración de la tarjeta de crédito.
-	 * @param cvcCodeIN Código CVC de la tarjeta de crédito.
-	 * 
-	 * @return Devuelve la tarjeta de crédito válida.
-	 */
-	public CreditCard addCreditCard(String holderIN, 
-			  						String numberCardIN, 
-			  						String expireDateIN, 
-			  						String cvcCodeIN) {
-		CreditCard card = null;
-		boolean isWrong;
-		Scanner scanner = new Scanner(System.in);
-		
-		do {
-			isWrong = false;
-			try {
-				card = new CreditCard(holderIN, 
-						  			  numberCardIN, 
-						  			  expireDateIN, 
-						  			  cvcCodeIN);
-				return card;
-			}catch(InvalidNumberCardException eNumberCard) {
-				isWrong = true;
-				System.out.println("Reingresar una tarjeta que sea válida\n");
-				
-				System.out.println("Titular de la tarjeta: ");
-				holderIN = scanner.nextLine().trim();
-				System.out.println("Número de la tarjeta: ");
-				numberCardIN = scanner.nextLine().trim();
-				System.out.println("Fecha de expiración: ");
-				expireDateIN = scanner.nextLine().trim();
-				System.out.println("Cvc Code: ");
-				cvcCodeIN = scanner.nextLine().trim();
-			}catch(ExpiredCardException eExpiration) {
-				isWrong = true;
-				System.out.println("Reingresar una tarjeta que no haya caducado.\n");
-				
-				System.out.println("Titular de la tarjeta: ");
-				holderIN = scanner.nextLine().trim();
-				System.out.println("Número de la tarjeta: ");
-				numberCardIN = scanner.nextLine().trim();
-				System.out.println("Fecha de expiración: ");
-				expireDateIN = scanner.nextLine().trim();
-				System.out.println("Cvc Code: ");
-				cvcCodeIN = scanner.nextLine().trim();
-			}
-		}while(isWrong);
-		
-		scanner.close();
-		return card;
-	}
-	
-	/**
 	 * Método encargado de efectuar el pago.
 	 */
 	public void pay() {
-		System.out.println("Se efectuó correctamente el pago");
+		System.out.println(ColorMenu.GREEN + "Se efectuó correctamente el pago con tarjeta de crédito" + ColorMenu.RESET);
 	}
 }

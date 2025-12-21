@@ -3,13 +3,17 @@ package es.umh.poo.TiendaVirtual.paymethods;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+import es.umh.poo.TiendaVirtual.menu.ColorMenu;
+
 /**
  * Clase abstracta de donde heredarán todos los métodos de pagos.
  */
 public abstract class PayMethod {
-	
 	/* ABSTRACTAS */
-	protected abstract void pay();
+	/**
+	 * Método abstracto para pagar. Se implementarán en cada método de pago.
+	 */
+	public abstract void pay();
 	
 	/* CONCRETAS */
 	/**
@@ -41,10 +45,10 @@ public abstract class PayMethod {
 			
 			return crypted;
 		}catch(NoSuchAlgorithmException eAlgorithm) {
-			eAlgorithm.getMessage();
+			System.out.println(ColorMenu.RED + eAlgorithm.getMessage() + ColorMenu.RESET);
 			return null;
 		}catch(Exception e) {
-			e.getMessage();
+			System.out.println(ColorMenu.RED + e.getMessage() + ColorMenu.RESET);
 			return null;
 		}
 	}

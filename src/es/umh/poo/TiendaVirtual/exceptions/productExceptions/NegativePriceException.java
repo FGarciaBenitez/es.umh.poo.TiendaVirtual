@@ -22,7 +22,7 @@ public class NegativePriceException extends RuntimeException{
 	/**
 	 * Constructor en caso de querer especifica el mensaje de error. (Overloaded)
 	 * 
-	 * @param days Cantidad de días umbral de permisividad.
+	 * @param price Precio ingresado por el usuario.
 	 */
 	public NegativePriceException(double price) {
 		super("El precio ingresado no puede ser negativo, precio ingresado: " + price);

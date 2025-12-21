@@ -1,9 +1,9 @@
 package es.umh.poo.TiendaVirtual.exceptions.clientExceptions;
 
 /**
- * Excepción lanzada al ingresarse una dirección inválida.
+ * Excepción lanzada al ingresarse un apellido vacío.
  */
-public class IllegalAddressException extends IllegalArgumentException{
+public class VoidSurnameException extends IllegalArgumentException{
 
 	private static final long serialVersionUID = 1L;
 
@@ -12,14 +12,14 @@ public class IllegalAddressException extends IllegalArgumentException{
 	 * 
 	 * @param message Mensaje a mostrar.
 	 */
-	public IllegalAddressException(String message) {
+	public VoidSurnameException(String message) {
 		super(message);
 	}
 
 	/**
 	 * Constructor en caso de querer dejar el mensaje por defecto. (Overloaded) 
 	 */
-	public IllegalAddressException() {
-		super("La dirección es inválida");
+	public VoidSurnameException() {
+		super("El apellido de usuario no puede estar vacío");
 	}
 }

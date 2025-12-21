@@ -1,12 +1,14 @@
 package es.umh.poo.TiendaVirtual.paymethods;
 
-import java.util.Scanner;
 
 import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.IllegalSignException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidSignUpDateException;
+import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.VoidUserException;
+import es.umh.poo.TiendaVirtual.menu.ColorMenu;
 import es.umh.poo.TiendaVirtual.verifications.DateVerification;
 
 /**
- * Clase pra el trato de una cuenta de Paypal.
+ * Clase para el manejo de una cuenta de Paypal.
  */
 public class PaypalAccount extends PayMethod  {
 
@@ -19,19 +21,30 @@ public class PaypalAccount extends PayMethod  {
 	 * Método set del código de usuario de la cuenta de Paypal.
 	 * 
 	 * @param userIN Usuario de la cuenta de Paypal.
+	 * 
+	 * @throws VoidUserException Excepción lanzada para usuarios vacíos.
 	 */
-	public void setUser(String userIN) {
-		this.user = encryptData(userIN);
+	public void setUser(String userIN) throws VoidUserException{
+		if(userIN.length() == 0)
+			throw new VoidUserException();
+		this.user = userIN;
 	}
 	
 	/**
 	 * Método set de la fecha de alta de la cuenta de Paypal.
 	 * 
-	 * @param userIN Fecha de alta de la cuenta de Paypal.
+	 * @param signUpDateIN Fecha de alta de la cuenta de Paypal.
+	 * 
+	 * @throws IllegalSignException Excepción para fechas de alta inválidas.
+	 * @throws VoidSignUpDateException Excepción lanzada para fechas de alta vacías.
 	 */
-	public void setSignUpDate(String signUpDateIN) {
+	public void setSignUpDate(String signUpDateIN) throws IllegalSignException,
+														  VoidSignUpDateException{
+		if(signUpDateIN.length() == 0)
+			throw new VoidSignUpDateException();
+		// Verifica que la fecha de alta de la cuenta sea válida, sino lanza una excepción
 		DateVerification.validateSign(signUpDateIN);
-		this.signUpDate = encryptData(signUpDateIN);
+		this.signUpDate = signUpDateIN;
 	}
 	
 	/* GETTERS */
@@ -55,48 +68,16 @@ public class PaypalAccount extends PayMethod  {
 	
 	/* BUILDERS */
 	/**
-	 * Método constructor de la clase.
-	 * 
-	 * @param userIN Ingreso del código de usuario de la cuenta de Paypal.
-	 * @param signUpDateIN Ingreso de la fecha de alta de Paypal.
+	 * Método constructor de la cuenta de Paypal.
 	 */
-	public PaypalAccount(String userIN, 
-						 String signUpDateIN) throws IllegalSignException{
-		setUser(userIN);
-		setSignUpDate(signUpDateIN);
+	public PaypalAccount() {
 	}
 	
 	/* OTHERS */
-	public PaypalAccount addPaypalAccount(String userIN,
-										  String signUpDateIN) {
-		PaypalAccount account = null;
-		boolean isWrong;
-		Scanner scanner = new Scanner(System.in);
-		
-		do {
-			isWrong = false;
-			try {
-				account = new PaypalAccount(userIN, signUpDateIN);
-				return account;
-			}catch(IllegalSignException eSignDate){
-				isWrong = true;
-				System.out.println("La cuenta no es válida. Debe reingresarla.\n");
-				
-				System.out.println("Código de usuario: ");
-				userIN = scanner.nextLine().trim();
-				System.out.println("Fecha de alta: ");
-				signUpDateIN = scanner.nextLine().trim();
-			}
-		}while(isWrong);
-		
-		scanner.close();
-		return account;
-	}
-	
 	/**
 	 * Método encargado de efectuar el pago.
 	 */
 	public void pay() {
-		//TODO Método pagar
+		System.out.println(ColorMenu.GREEN + "Se efectuó correctamente el pago con cuenta de Paypal" + ColorMenu.RESET);
 	}
 }

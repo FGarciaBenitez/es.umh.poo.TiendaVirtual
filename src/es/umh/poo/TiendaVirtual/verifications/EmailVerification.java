@@ -3,7 +3,7 @@ package es.umh.poo.TiendaVirtual.verifications;
 import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.IllegalEmailException;
 
 /**
- * Clase para la verificación del mail
+ * Clase para la verificación del email.
  */
 public abstract class EmailVerification {
 	

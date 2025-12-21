@@ -5,8 +5,8 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 
-import es.umh.poo.TiendaVirtual.exceptions.generalExceptions.IllegalDateException;
 import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.*;
+import es.umh.poo.TiendaVirtual.menu.ColorMenu;
 
 /**
  * Utilizada para las verificaciones de una tarjeta de crédito.
@@ -32,7 +32,7 @@ public abstract class CreditCardVerification {
 			if(date.isAfter(nowDate))
 				throw new ExpiredCardException();
 		}catch(DateTimeException e) {
-			throw new IllegalDateException();
+			System.out.println(ColorMenu.RED + e.getMessage() + ColorMenu.RESET);
 		}
 	}
 	

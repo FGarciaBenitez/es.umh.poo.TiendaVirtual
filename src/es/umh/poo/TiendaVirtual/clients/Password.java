@@ -3,7 +3,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 /**
- * Clase Password dedicada al manejo de contraseñas.
+ * Clase dedicada al manejo de contraseñas.
  */
 public class Password{
 	/* ATRIBUTOS */

@@ -1,12 +1,11 @@
 package es.umh.poo.TiendaVirtual.products;
 
-import es.umh.poo.TiendaVirtual.exceptions.productExceptions.NegativePriceException;
-import es.umh.poo.TiendaVirtual.exceptions.productExceptions.NegativeStockException;
+import es.umh.poo.TiendaVirtual.interfaces.IShowable;
 
 /**
- * Clase de los productos del tipo Libro.
+ * Clase de los productos del tipo libro.
  */
-public class BookStuff extends Product{
+public class BookStuff extends Product implements IShowable{
 	
 	/* ATRIBUTOS */
 	private String isbnCode;
@@ -93,83 +92,44 @@ public class BookStuff extends Product{
 	/* BUILDERS */
 	/**
 	 * Constructor de los productos del tipo libro.
-	 * 
-	 * @param descriptIN Decripción del libro.
-	 * @param amountIN Stock del libro.
-	 * @param priceNoTaxIN Precio sin impuestos del libro.
-	 * @param isbnCodeIN Código ISBN del libro.
-	 * @param titleIN Título del libro.
-	 * @param autorIN Autor del libro.
-	 * @param editorialIN Editorial del libro.
-	 * 
-	 * @throws NegativePriceException Excepción lanzada para precios negativos.
-	 * @throws NegativeStockException Excepción lanzada para cantidades negativas de productos.
 	 */
-	private BookStuff(String descriptIN,
-					  int amountIN, 
-					  double priceNoTaxIN, 
-					  String isbnCodeIN, 
-					  String titleIN, 
-					  String autorIN, 
-					  String editorialIN) throws NegativePriceException,
-												 NegativeStockException{
+	public BookStuff(){
 		productType = this.getClass().getName();
-		
 		setRefCode();
-		setDescript(descriptIN);
-		setAmount(amountIN);
-		setPriceNoTax(priceNoTaxIN);
-		
-		setIsbnCode(isbnCodeIN);
-		setTitle(titleIN);
-		setAutor(autorIN);
-		setEditorial(editorialIN);
 	}
 	
 	/* OTHERS */
+	@Override
 	/**
-	 * Método para la instanciación controlada de libros.
-	 * 
-	 * @param descriptIN Decripción del libro.
-	 * @param amountIN Stock del libro.
-	 * @param priceNoTaxIN Precio sin impuestos del libro.
-	 * @param isbnCodeIN Código ISBN del libro.
-	 * @param titleIN Título del libro.
-	 * @param autorIN Autor del libro.
-	 * @param editorialIN Editorial del libro.
-	 * 
-	 * @return Devuelve la instancia del objeto.
+	 * Método que aplicará el impuesto pertinente al precio del producto. (Overrided)
 	 */
-	public static BookStuff instanceProduct(String descriptIN,
-			   				 	            int amountIN, 
-			   				 	            double priceNoTaxIN, 
-			   				                String isbnCodeIN, 
-								            String titleIN, 
-								            String autorIN, 
-								            String editorialIN) {
-		BookStuff book = null;
-		try {
-			book = new BookStuff(descriptIN,
-								 amountIN,
-								 priceNoTaxIN, 
-								 isbnCodeIN, 
-								 titleIN, 
-								 autorIN, 
-								 editorialIN);
-			return book;
-		}catch(NegativePriceException ePrice) {
-			System.out.println(ePrice.getMessage());
-		}catch(NegativeStockException eAmount) {
-			System.out.println(eAmount.getMessage());
-		} //Agregar catch para nuevas excepciones
-		return null;
+	public void taxPrice() {
+		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
 	}
 	
 	@Override
 	/**
-	 * Método que aplicará el impuesto pertinente al precio del producto.
+	 * Este método devuelve una cadena con la información del producto, implementa el método para los objetos de tipo libros. (Overrided)
+	 * 
+	 * @param product Producto a mostrar.
+	 * 
+	 * @return Devuelve la cadena para posteriormente mostrar por pantalla.
 	 */
-	public void taxPrice() {
-		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
+	public String dameCadena() {
+		
+		StringBuilder sb = new StringBuilder();
+		
+		sb.append("Código: " + this.getRefCode() + "\n");
+		sb.append("Descripción: " + this.getDescript() + "\n");
+		sb.append("Precio sin IVA: " + this.getPriceNoTax() + "\n");
+		sb.append("Precio: " + this.getPriceWTax() + "\n");
+		sb.append("Título: " + this.getTitle() + "\n");
+		sb.append("Autor: " + this.getAutor() + "\n");
+		sb.append("Editorial: " + this.getEditorial() + "\n");
+		sb.append("Código ISBN: " + this.getIsbnCode() + "\n");
+		
+		String cadena = sb.toString();
+		
+		return cadena;
 	}
 }

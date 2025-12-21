@@ -27,11 +27,9 @@ public abstract class DateVerification {
 	/**
 	 * Verifica que un cadena sea una fecha válida.
 	 * 
-	 * @param date Cadena a verificar.
+	 * @param datestr Cadena a verificar.
 	 * 
 	 * @return Devuelve un LocalDate si es una fecha válida y null si no lo es.
-	 * 
-	 * 
 	 */
 	public static LocalDate validateDate(String datestr) {
 		
@@ -48,9 +46,7 @@ public abstract class DateVerification {
 	/**
 	 * Verifica que la fecha de nacimiento pueda ser una fecha de nacimiento coherente.
 	 * 
-	 * @param date Cadena a verificar.
-	 * 
-	 * @return Devuelve un booleano, true si es una fecha coherente y false si no lo es.
+	 * @param datestr Cadena a verificar.
 	 */
 	public static void validateBirth(String datestr) {
 		
@@ -69,9 +65,7 @@ public abstract class DateVerification {
 	/**
 	 * Verifica que la fecha de expiración pueda ser una fecha de expiración coherente.
 	 * 
-	 * @param date Cadena a verificar.
-	 * 
-	 * @return Devuelve un booleano, true si es una fecha coherente y false si no lo es.
+	 * @param datestr Cadena a verificar.
 	 */
 	public static void validateExpire(String datestr) {
 		
@@ -88,9 +82,7 @@ public abstract class DateVerification {
 	/**
 	 * Verifica que la fecha de alta pueda ser una fecha de alta coherente.
 	 * 
-	 * @param date Cadena a verificar.
-	 * 
-	 * @return Devuelve un booleano, true si es una fecha coherente y false si no lo es.
+	 * @param datestr Cadena a verificar.
 	 */
 	public static void validateSign(String datestr) {
 

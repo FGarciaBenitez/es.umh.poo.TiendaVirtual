@@ -1,9 +1,9 @@
 package es.umh.poo.TiendaVirtual.exceptions.clientExceptions;
 
 /**
- * Excepción lanzada al ingresarse un apellido inválido.
+ * Excepción lanzada al ingresarse un nombre vacío.
  */
-public class IllegalSurnameException extends IllegalArgumentException{
+public class VoidNameException extends IllegalArgumentException{
 
 	private static final long serialVersionUID = 1L;
 
@@ -12,14 +12,14 @@ public class IllegalSurnameException extends IllegalArgumentException{
 	 * 
 	 * @param message Mensaje a mostrar.
 	 */
-	public IllegalSurnameException(String message) {
+	public VoidNameException(String message) {
 		super(message);
 	}
 
 	/**
 	 * Constructor en caso de querer dejar el mensaje por defecto. (Overloaded) 
 	 */
-	public IllegalSurnameException() {
-		super("El apellido de usuario no puede estar vacío");
+	public VoidNameException() {
+		super("El nombre de usuario no puede estar vacío");
 	}
 }

@@ -18,60 +18,77 @@ public abstract class Client {
 	
 	/* SETTERS */
 	/**
-	 * Método set para la dirección, requiere un objeto del tipo Address.
+	 * Método set para la dirección de envío del cliente.
 	 * 
-	 * @param address Dirección como objeto tipo Address.
+	 * @param addressIN Dirección de envío del cliente.
+	 * 
+	 * @throws VoidAddressException Excepción sobre los ingresos vacíos de direcciones de entrega.
 	 */
-	public void setAddress(String addressIN) {
+	public void setAddress(String addressIN) throws VoidAddressException{
 		if(addressIN.length() == 0)
-			throw new IllegalAddressException();
+			throw new VoidAddressException();
 		this.address = addressIN;
 	}
 	
 	/**
 	 * Método set para el apellido del cliente.
 	 * 
-	 * @param surname Apellido del cliente.
+	 * @param surnameIN Apellido del cliente.
+	 * 
+	 * @throws VoidSurnameException Excepción sobre los ingresos vacíos de apellidos.
 	 */
-	public void setSurname(String surnameIN) {
+	public void setSurname(String surnameIN) throws VoidSurnameException{
 		if(surnameIN.length() == 0)
-			throw new IllegalSurnameException();
+			throw new VoidSurnameException();
 		this.surname = surnameIN;
 	}
 	
 	/**
 	 * Método set para el nombre del cliente.
 	 * 
-	 * @param name Nombre del cliente.
+	 * @param nameIN Nombre del cliente.
+	 * 
+	 * @throws VoidNameException Excepción sobre los ingresos vacíos de nombres.
 	 */
-	public void setName(String nameIN) {
+	public void setName(String nameIN) throws VoidNameException{
 		if(nameIN.length() == 0)
-			throw new IllegalNameException();
+			throw new VoidNameException();
 		this.name = nameIN;
 	}
 	
 	/**
 	 * Método set para el email del cliente.
 	 * 
-	 * @param email Email del cliente.
+	 * @param emailIN Email del cliente.
+	 * 
+	 * @throws IllegalEmailException Excepción sobre correos electrónicos vacíos.
 	 */
-	public void setEmail(String emailIN){
+	public void setEmail(String emailIN) throws IllegalEmailException{
 		EmailVerification.isEmail(emailIN);
 		this.email = emailIN;
+	}
+	
+	/**
+	 * Método set para el tipo de cliente (Polimorfismo).
+	 * 
+	 * @param type Tipo de cliente.
+	 */
+	public void setType(String type) {
+		this.clientType = type;
 	}
 
 	/* GETTERS */
 	/**
 	 * Método get de la dirección.
 	 * 
-	 * @return Devuelve el objeto Address del cliente.
+	 * @return Devuelve la dirección de envío del cliente.
 	 */
 	public String getAddress() {
 		return address;
 	}
 
 	/**
-	 * Método get del apellido.
+	 * Método get del apellido del cliente.
 	 * 
 	 * @return Devuelve el apellido del cliente.
 	 */
@@ -80,7 +97,7 @@ public abstract class Client {
 	}
 
 	/**
-	 * Método get del nombre.
+	 * Método get del nombre del cliente.
 	 * 
 	 * @return Devuelve el nombre del cliente.
 	 */
@@ -89,7 +106,7 @@ public abstract class Client {
 	}
 
 	/**
-	 * Método get del email.
+	 * Método get del email del cliente.
 	 * 
 	 * @return Devuelve el email del cliente.
 	 */
@@ -97,24 +114,13 @@ public abstract class Client {
 		return email;
 	}
 	
-	/* OTHERS */
 	/**
-	 * Método para setear todos los atributos de la clase Client en sus herederos.
+	 * Método get del tipo de cliente (Polimorfismo).
 	 * 
-	 * @param emailIN Email del cliente.
-	 * @param nameIN Nombre del cliente.
-	 * @param surnameIN Apellido del cliente.
-	 * @param addressIN Dirección del cliente. 
+	 * @return Devuelve el tipo de cliente.
 	 */
-	protected void instanceClient(String emailIN, 
-			 					  String nameIN, 
-								  String surnameIN, 
-								  String addressIN){
-		clientType = this.getClass().getName();
-		
-		setEmail(emailIN);
-		setName(surnameIN);
-		setSurname(surnameIN);
-		setAddress(addressIN);
+	public String getType() {
+		return clientType;
 	}
+
 }

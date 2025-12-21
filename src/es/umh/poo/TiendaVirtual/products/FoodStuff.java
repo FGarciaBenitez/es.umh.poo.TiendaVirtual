@@ -1,12 +1,12 @@
 package es.umh.poo.TiendaVirtual.products;
 
-import es.umh.poo.TiendaVirtual.exceptions.productExceptions.*;
+import es.umh.poo.TiendaVirtual.interfaces.IShowable;
 import es.umh.poo.TiendaVirtual.verifications.DateVerification;
 
 /**
  * Clase para los productos de alimentación.
  */
-public class FoodStuff extends Product{
+public class FoodStuff extends Product implements IShowable{
 
 	/* ATRIBUTOS */
 	private String expireDay;
@@ -15,9 +15,9 @@ public class FoodStuff extends Product{
 
 	/* SETTERS */
 	/**
-	 * Método set para la fecha de expiración del alimento.
+	 * Método set para la fecha de caducidad del producto.
 	 * 
-	 * @param expireDay Fecha de expiración.
+	 * @param expireDay Fecha de caducidad.
 	 */
 	public void setExpireDay(String expireDay) {
 		DateVerification.validateExpire(expireDay);
@@ -26,9 +26,9 @@ public class FoodStuff extends Product{
 	
 	/* GETTERS */
 	/**
-	 * Método get para la fecha de la expiración del alimento.
+	 * Método get para la fecha de la caducidad del producto.
 	 * 
-	 * @return Devuelve la fecha de expiración.
+	 * @return Devuelve la fecha de caducidad.
 	 */
 	public String getExpireDay() {
 		return expireDay;
@@ -37,69 +37,41 @@ public class FoodStuff extends Product{
 	/* BUILDERS */
 	/**
 	 * Constructor del producto del tipo alimentación.
-	 * 
-	 * @param descriptIN Descripción del producto.
-	 * @param amount Stock del producto.
-	 * @param priceNoTaxIN Precio sin impuestos del producto.
-	 * @param expireDayIN Fecha de expiración del producto.
-	 * 
-	 * @throws NegativePriceException Excepción lanzada para precios negativos.
-	 * @throws NegativeStockException Excepción lanzada para cantidades negativas de productos.
 	 */
-	private FoodStuff(String descriptIN, 
-					 int amountIN, 
-					 double priceNoTaxIN, 
-					 String expireDayIN) throws NegativePriceException,
-												NegativeStockException,
-												IllegalExpireException{
+	public FoodStuff(){
 		productType = this.getClass().getName();
-		
 		setRefCode();
-		setDescript(descriptIN);
-		setAmount(amountIN);
-		setPriceNoTax(priceNoTaxIN);
-		
-		setExpireDay(expireDayIN);
-	}
-	
-	/* CONTROL INSTANCE */
-	/**
-	 * Método para instanciación de productos alimenticios de manera controlada.
-	 * 
-	 * @param descriptIN Descripción del producto.
-	 * @param amount Stock del producto.
-	 * @param priceNoTaxIN Precio sin impuestos del producto.
-	 * @param expireDayIN Fecha de expiración del producto.
-	 * 
-	 * @return Devuelve la instancia del objeto.
-	 */
-	public static FoodStuff instanceProduct(String descriptIN, 
-			 					     		int amountIN, 
-			 					     		double priceNoTaxIN, 
-			 					     		String expireDayIN) {
-		FoodStuff food = null;
-		try {
-			food = new FoodStuff(descriptIN, 
-					  			 amountIN, 
-								 priceNoTaxIN, 
-								 expireDayIN);
-			return food;
-		}catch(NegativePriceException ePrice) {
-			System.out.println(ePrice.getMessage());
-		}catch(NegativeStockException eAmount) {
-			System.out.println(eAmount.getMessage());
-		}catch(IllegalExpireException eExpire) {
-			System.out.println(eExpire.getMessage());
-		} //Agregar catch para nuevas excepciones
-		return null;
 	}
 	
 	/* OTHERS */
 	@Override
 	/**
-	 * Método que aplicará el impuesto pertinente al precio del producto.
+	 * Método que aplicará el impuesto pertinente al precio del producto. (Overrided)
 	 */
 	public void taxPrice() {
 		setPriceWTax(getPriceNoTax() * (1+TAX_PART));
+	}
+	
+	@Override
+	/**
+	 * Este método devuelve una cadena con la información del producto, implementa el método para los objetos de tipo alimenticio. (Overrided)
+	 * 
+	 * @param product Producto a mostrar.
+	 * 
+	 * @return Devuelve la cadena para posteriormente mostrar por pantalla.
+	 */
+	public String dameCadena() {
+		
+		StringBuilder sb = new StringBuilder();
+		
+		sb.append("Código: " + this.getRefCode() + "\n");
+		sb.append("Descripción: " + this.getDescript() + "\n");
+		sb.append("Precio sin IVA: " + this.getPriceNoTax() + "\n");
+		sb.append("Precio: " + this.getPriceWTax() + "\n");
+		sb.append("Fecha de caducidad: " + this.getExpireDay() + "\n");
+		
+		String cadena = sb.toString();
+		
+		return cadena;
 	}
 }

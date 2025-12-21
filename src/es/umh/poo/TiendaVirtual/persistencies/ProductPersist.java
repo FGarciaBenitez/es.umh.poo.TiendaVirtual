@@ -17,12 +17,22 @@ import com.google.gson.reflect.TypeToken;
 
 import es.umh.poo.TiendaVirtual.products.*;
 
+/**
+ * Clase abstracta para el manejo de persistencias de productos.
+ */
 public abstract class ProductPersist {
 	
+	/* ATRIBUTOS Y CONSTANTES */
 	private static ArrayList<Product> productList = null;
 	
 	private static final String PRODUCT_PATH = "./src/data/products.txt";
 	
+	/* METODOS */
+	/**
+	 * Persiste una lista de productos a la lista persistida.
+	 * 
+	 * @param productListIN Lista a persistir.
+	 */
 	public static void persistProductListToList(ArrayList<Product> productListIN) {
 		if(productList == null) {
 			productList = new ArrayList<Product>();
@@ -33,6 +43,11 @@ public abstract class ProductPersist {
 		persistToJson();
 	}
 	
+	/**
+	 * Persiste un producto a la lista de productos persistida.
+	 * 
+	 * @param product Producto a persistir.
+	 */
 	public static void persistProductToList(Product product) {
 		if(productList == null) {
 			productList = new ArrayList<Product>();
@@ -41,12 +56,22 @@ public abstract class ProductPersist {
 		persistToJson();
 	}
 	
+	/**
+	 * Carga y entrega la lista de productos persistida.
+	 * 
+	 * @return Devuelve la lista de productos.
+	 */
 	public static ArrayList<Product> loadProductList(){
-		if(productList == null)
+		if(productList == null) {
+			productList = new ArrayList<Product>();
 			loadFromJson();
+		}	
 		return productList;
 	}
 	
+	/**
+	 * Persiste la lista a un fichero en formato GSON.
+	 */
 	private static void persistToJson() {
 		
 		RuntimeTypeAdapterFactory<Product> runtimeTypeAdapterFactory = RuntimeTypeAdapterFactory
@@ -89,7 +114,7 @@ public abstract class ProductPersist {
     }
 	
 	/**
-     * Carga la lista de registros a partir del fichero en formato JSON.
+     * Carga la lista de registros a partir del fichero en formato GSON.
      */
     private static void loadFromJson() {
         String cadena = "";

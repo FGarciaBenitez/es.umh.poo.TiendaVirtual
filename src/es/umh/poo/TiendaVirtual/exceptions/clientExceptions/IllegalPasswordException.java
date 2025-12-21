@@ -2,6 +2,9 @@ package es.umh.poo.TiendaVirtual.exceptions.clientExceptions;
 
 /**
  * Excepción lanzada al ingresarse una contraseña inválida.
+ * 
+ * Unchecked Exception
+ * Hereda de IllegalArgumentException
  */
 public class IllegalPasswordException extends IllegalArgumentException{
 

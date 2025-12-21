@@ -1,9 +1,9 @@
-package es.umh.poo.TiendaVirtual.clients;
+package es.umh.poo.TiendaVirtual.purchases;
 
 import java.util.ArrayList;
 
+import es.umh.poo.TiendaVirtual.clients.Client;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
-import es.umh.poo.TiendaVirtual.products.Product;
 import es.umh.poo.TiendaVirtual.sendmethods.SendMethod;
 
 /**
@@ -19,22 +19,22 @@ public class Purchase {
 	private double finalCost;
 	private Client client;
 	
-	private ArrayList<Product> purchaseList;
+	private ArrayList<ProductRequest> purchaseList;
 
 	/* SETTERS */
 	/**
 	 * Método set de la lista de compra de productos.
 	 * 
-	 * @param purchaseList Lista de compras de productos.
+	 * @param purchaseListIN Lista de compras de productos.
 	 */
-	public void setPurchaseList(ArrayList<Product> purchaseListIN) {
+	public void setPurchaseList(ArrayList<ProductRequest> purchaseListIN) {
 		this.purchaseList = purchaseListIN;
 	}
 
 	/**
 	 * Método set para el cliente de la compra.
 	 * 
-	 * @param client Cliente de la compra.
+	 * @param clientIN Cliente de la compra.
 	 */
 	public void setClient(Client clientIN) {
 		this.client = clientIN;
@@ -46,7 +46,7 @@ public class Purchase {
 	 * @param finalCostIN Coste final de la compra.
 	 */
 	public void setFinalCost(double finalCostIN) {
-		this.finalCost = finalCostIN;
+		this.finalCost = (Math.round(finalCostIN * 100.00)) / 100.00;
 	}
 
 	/**
@@ -55,6 +55,9 @@ public class Purchase {
 	 * @param sendMethodIN Método de envío de la compra.
 	 */
 	public void setSendMethod(SendMethod sendMethodIN) {
+		if(getSendMethod() != null)
+			setFinalCost(getFinalCost() - getSendMethod().getPrice());
+		setFinalCost(getFinalCost() + sendMethodIN.getPrice()); 
 		this.sendMethod = sendMethodIN;
 	}
 
@@ -91,7 +94,7 @@ public class Purchase {
 	 * 
 	 * @return Devuelve la lista de compra.
 	 */
-	public ArrayList<Product> getPurchaseList() {
+	public ArrayList<ProductRequest> getPurchaseList() {
 		return purchaseList;
 	}
 
@@ -153,7 +156,30 @@ public class Purchase {
 	/**
 	 * Constructor de la compra.
 	 */
-	public Purchase() {
-		//TODO Completar clase compra
+	public Purchase(Client clientIN) {
+		purchaseList = new ArrayList<ProductRequest>();	
+		setClient(clientIN);
+	}
+	
+	/* OTHERS */
+	/**
+	 * Añade un producto requerido a la lista de productos requeridos (Carrito de compras). Verifica si se encuentra en la lista y si ya se encuentra se pueden añadir cantidades del mismo producto.
+	 * 
+	 * @param requestIN Producto requerido ingresado,
+	 */
+	public void addRequest(ProductRequest requestIN) {
+		boolean isExisting = false;
+		
+		for(ProductRequest request : this.getPurchaseList()) { // Producto agregado previamente
+			if(requestIN.getProduct().equals(request.getProduct())) {
+				request.setAmount(request.getAmount() + requestIN.getAmount());
+				isExisting = true;
+				setFinalCost(getFinalCost() + requestIN.getPrice());
+			}
+		}
+		if(!isExisting) { // Producto nuevo a agregar
+			purchaseList.add(requestIN);
+			setFinalCost(getFinalCost() + requestIN.getPrice());
+		}
 	}
 }

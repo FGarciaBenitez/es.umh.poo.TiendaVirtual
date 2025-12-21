@@ -6,8 +6,12 @@ import es.umh.poo.TiendaVirtual.exceptions.clientExceptions.*;
 import es.umh.poo.TiendaVirtual.exceptions.generalExceptions.IllegalDateException;
 import es.umh.poo.TiendaVirtual.exceptions.payMethodExceptions.IllegalSignException;
 import es.umh.poo.TiendaVirtual.exceptions.productExceptions.IllegalExpireException;
+import es.umh.poo.TiendaVirtual.paymethods.CreditCard;
 import es.umh.poo.TiendaVirtual.paymethods.PayMethod;
+import es.umh.poo.TiendaVirtual.paymethods.PaypalAccount;
+import es.umh.poo.TiendaVirtual.purchases.Purchase;
 import es.umh.poo.TiendaVirtual.verifications.DateVerification;
+import es.umh.poo.TiendaVirtual.verifications.paymethodVerifications.CreditCardVerification;
 
 /**
  * Clase para los clientes frecuentes.
@@ -53,8 +57,12 @@ public class OftenClient extends Client{
 	 * Método set para la fecha de nacimiento del cliente.
 	 * 
 	 * @param birthDayIN Fecha de nacimiento del cliente.
+	 * 
+	 * @throws IllegalAgeException Excepción sobre los ingresos de usuarios de edades no válidas.
+	 * @throws IllegalDateException Excepción sobre el ingreso de fechas no válidas.
 	 */
-	public void setBirthDay(String birthDayIN) {
+	public void setBirthDay(String birthDayIN) throws IllegalAgeException, 
+	  												  IllegalDateException{
 		DateVerification.validateBirth(birthDayIN);
 		this.birthDay = birthDayIN;
 	}
@@ -63,8 +71,10 @@ public class OftenClient extends Client{
 	 * Método set de la contraseña del cliente.
 	 * 
 	 * @param passwordIN Contraseña del cliente.
+	 * 
+	 * @throws IllegalPasswordException Excepción sobre los ingresos no válidos de contraseñas.
 	 */
-	public void setPassword(String passwordIN) {
+	public void setPassword(String passwordIN) throws IllegalPasswordException{
 		if(password == null) {
 			Password pwd = new Password(passwordIN);
 			this.password = pwd;
@@ -80,6 +90,8 @@ public class OftenClient extends Client{
 	 * @return Devuelve la lista de direcciones guardadas del cliente.
 	 */
 	public ArrayList<String> getAddrList() {
+		if(addrList == null)
+			addrList = new ArrayList<String>();
 		return addrList;
 	}
 
@@ -89,6 +101,8 @@ public class OftenClient extends Client{
 	 * @return Devuelve la lista de formas de pago guardadas por el cliente.
 	 */
 	public ArrayList<PayMethod> getPayMList() {
+		if(payMList == null)
+			payMList = new ArrayList<PayMethod>();
 		return payMList;
 	}
 
@@ -98,6 +112,8 @@ public class OftenClient extends Client{
 	 * @return Devuelve la lista de compras realizadas por el cliente.
 	 */
 	public ArrayList<Purchase> getPurchaseList() {
+		if(purchaseList == null)
+			purchaseList = new ArrayList<Purchase>();
 		return purchaseList;
 	}
 
@@ -122,90 +138,12 @@ public class OftenClient extends Client{
 	/* BUILDERS */
 	/**
 	 * Constructor de la clase de los clientes frecuentes.
-	 * 
-	 * @param emailIN Mail del cliente.
-	 * @param nameIN Nombre del cliente.
-	 * @param surnameIN Apellido del cliente.
-	 * @param addressIN Dirección del cliente.
-	 * @param passwordIN Contraseña del cliente.
-	 * @param birthDayIN Fecha de nacimiento del cliente.
-	 * 
-	 * @throws IllegalEmailException Excepción sobre correos electrónicos no válidos.
-	 * @throws IllegalNameException Excepción sobre los ingresos no válidos de nombres.
-	 * @throws IllegalSurnameException Excepción sobre los ingresos no válidos de apellidos.
-	 * @throws IllegalAddressException Excepción sobre los ingresos no válidos de direcciones de entrega.
-	 * @throws IllegalPasswordException Excepción sobre los ingresos no válidos de contraseñas.
-	 * @throws IllegalAgeException Excepción sobre los ingresos de usuarios de edades no válidas.
-	 * @throws IllegalExpireException Excepción sobre el ingreso de métodos de pago expirados.
-	 * @throws IllegalSignException Excepción sobre el ingreso de fechas de alta de paypal no válidas.
-	 * @throws IllegalDateException Excepción sobre el ingreso de fechas no válidas.
 	 */
-	private OftenClient(String emailIN, 
-					   String nameIN, 
-					   String surnameIN, 
-					   String addressIN, 
-					   String passwordIN, 
-					   String birthDayIN) throws IllegalEmailException, 
-												 IllegalNameException, 
-												 IllegalSurnameException, 
-												 IllegalAddressException, 
-												 IllegalPasswordException, 
-												 IllegalAgeException, 
-												 IllegalExpireException, 
-												 IllegalSignException, 
-												 IllegalDateException {
-		instanceClient(emailIN, nameIN, surnameIN, addressIN);
-		setPassword(passwordIN);
-		setBirthDay(birthDayIN);
-		
-		addAddress(addressIN);
+	public OftenClient(){
+		setType(this.getClass().getName());
 	}
 
 	/* OTHERS */
-	/**
-	 * Método para instanciar de manera controlada los objetos de tipo cliente frecuente.
-	 * 
-	 * @param emailIN Mail del cliente.
-	 * @param nameIN Nombre del cliente.
-	 * @param surnameIN Apellido del cliente.
-	 * @param addressIN Dirección del cliente.
-	 * @param passwordIN Contraseña del cliente.
-	 * @param birthDayIN Fecha de nacimiento del cliente.
-	 */
-	public OftenClient initializeUser(String emailIN, 
-			   						String nameIN, 
-									String surnameIN, 
-									String addressIN, 
-									String passwordIN, 
-									String birthDayIN){
-		
-		OftenClient client = null;
-		
-		try {
-			client = new OftenClient(emailIN, 
-				     				 nameIN, 
-				     				 surnameIN, 
-				     				 addressIN, 
-				     				 passwordIN, 
-				     				 birthDayIN);
-			return client;
-		}catch(IllegalEmailException eEmail) {
-			System.out.println(eEmail.getMessage());
-		}catch(IllegalNameException eName) {
-			System.out.println(eName.getMessage());
-		}catch(IllegalSurnameException eSurname) {
-			System.out.println(eSurname.getMessage());
-		}catch(IllegalAddressException eAddress) {
-			System.out.println(eAddress.getMessage());
-		}catch(IllegalPasswordException ePassword) {
-			System.out.println(ePassword.getMessage());
-		}catch(IllegalDateException eInvalidDate) {
-			System.out.println(eInvalidDate.getMessage());
-		}catch(IllegalAgeException eAge) {
-			System.out.println(eAge.getMessage());
-		}
-		return null;
-	}
 	
 	/**
 	 * Agregar una compra a la lista de compras del cliente.
@@ -213,6 +151,8 @@ public class OftenClient extends Client{
 	 * @param purchaseIN Compra a agregar.
 	 */
 	public void addPurchase(Purchase purchaseIN) {
+		if(purchaseList == null)
+			purchaseList = new ArrayList<Purchase>();
 		purchaseList.add(purchaseIN);
 	}
 	
@@ -220,8 +160,24 @@ public class OftenClient extends Client{
 	 * Agregar una forma de pago al cliente.
 	 * 
 	 * @param payMethodIN Forma de pago a agregar.
+	 * 
+	 * @throws IllegalExpireException Excepción sobre el ingreso de métodos de pago expirados.
+	 * @throws IllegalSignException Excepción sobre el ingreso de fechas de alta de paypal no válidas.
 	 */
-	public void addPayMethod(PayMethod payMethodIN) {
+	public void addPayMethod(PayMethod payMethodIN) throws IllegalExpireException, 
+	  													   IllegalSignException{
+		// Verifico validez de tarjeta de crédito
+		if(payMethodIN instanceof CreditCard) {
+			CreditCardVerification.numberCardVerification(((CreditCard) payMethodIN).getNumberCard());
+			CreditCardVerification.expireMonthVerification(((CreditCard) payMethodIN).getExpireDate());
+		}
+		
+		// Verifico validez de cuenta de paypal
+		if(payMethodIN instanceof PaypalAccount)
+			DateVerification.validateSign(((PaypalAccount) payMethodIN).getSignUpDate());
+			
+		if(payMList == null)
+			payMList = new ArrayList<PayMethod>();
 		payMList.add(payMethodIN);
 	}
 	
@@ -231,6 +187,8 @@ public class OftenClient extends Client{
 	 * @param addressIN Dirección a agregar.
 	 */
 	public void addAddress(String addressIN) {
+		if(addrList == null)
+			addrList = new ArrayList<String>();
 		addrList.add(addressIN);
 	}
 	

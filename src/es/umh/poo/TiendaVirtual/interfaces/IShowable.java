@@ -1,7 +1,14 @@
 package es.umh.poo.TiendaVirtual.interfaces;
-import es.umh.poo.TiendaVirtual.products.*;
-//TODO Documentar
 
+/**
+ * Interfaz utilizada para mostrar los productos. (Polimorfismo)
+ */
 public interface IShowable {
-	String dameCadena(Product producto);
+	
+	/**
+	 * Genera un string de muestreo del producto.
+	 * 
+	 * @return Devuelve un string con el formato y los datos de cada producto.
+	 */
+	String dameCadena();
 }

@@ -25,7 +25,7 @@ public class IllegalAgeException extends IllegalArgumentException{
 	 * @param age Edad límite de permisividad.
 	 */
 	public IllegalAgeException(int age) {
-		super("El usuario debe ser mayor de " + age + "años");
+		super("El usuario debe ser mayor de " + age + " años");
 	}
 	
 	/**
